@@ -1,57 +1,26 @@
 // ============================================================
-// Все данные сайта: игры и их страницы.
+// Каталог игр.
 //
-// Это обычный JS-объект, поэтому сайт можно открывать локально
-// без сервера. Чтобы добавить игру, достаточно добавить объект
-// в массив window.GAMES — карточка на главной и страница игры
-// появятся автоматически.
+// Игра — это группа серверов и сборов. Конкретный сервер
+// описывается в сборе (data/donations.js, поле server), потому
+// что у одной и той же игры со временем могут меняться название
+// сервера, описание, хостинг и настройки.
 //
 // Поля игры:
-//   id           — уникальный ключ, используется в ссылке game.html#game=...
-//   name         — короткое название для карточек и навигации;
-//   serverTitle  — заголовок на странице игры (необязательно);
-//   emoji        — иконка перед названием;
-//   status       — текст и модификатор бейджа (dev, live, planned, closed);
-//   description  — описание; пустая строка означает заглушку;
-//   hosting      — необязательная справка о хостинге:
-//                  { name, url }; url — ссылка на тариф, name — его название;
-//   sources      — необязательные ссылки на репозиторий и актуальные
-//                  данные сервера (настройки, моды и т. п.): [{ name, url }];
-//                  показываются ссылками под описанием;
-//
-// Сборы по месяцам здесь не хранятся: донаты, цели и копилка
-// лежат в data/donations.js.
+//   id      — уникальный ключ, используется в ссылке game.html#game=...;
+//   name    — короткое название для карточек и навигации;
+//   emoji   — иконка перед названием;
+//   serverTitle, description, status, hosting, sources, period —
+//             необязательные запасные данные сервера. Они
+//             используются, если у игры ещё нет сборов или
+//             в сборе не заполнено соответствующее поле.
 // ============================================================
 
 window.GAMES = [
     {
         id: 'zomboid',
         name: 'Project Zomboid',
-        serverTitle: 'Project Zomboid Server',
-        emoji: '🧟',
-        status: {
-            text: 'Работает',
-            modifier: 'live'
-        },
-        description: 'Че ранарод погнали Nah00y: build 42',
-        hosting: {
-            name: 'HVDS-8G',
-            url: 'https://hosting-vds.com/vds-russia'
-        },
-        sources: [
-            {
-                name: 'Конфигурация сервера на GitHub',
-                url: 'https://github.com/friends-of-steve-rambo/zomboid-docker'
-            },
-            {
-                name: 'Настройки сервера',
-                url: 'https://github.com/friends-of-steve-rambo/zomboid-docker/blob/main/config/server-default.pztemplate.json'
-            },
-            {
-                name: 'Моды сервера',
-                url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3826832497'
-            }
-        ]
+        emoji: '🧟'
     },
 
     {
@@ -60,8 +29,8 @@ window.GAMES = [
         serverTitle: 'OG Minecraft Server',
         emoji: '⛏️',
         status: {
-            text: 'Не запланировано / Закрыт',
-            modifier: 'closed'
+            text: 'Запланирован',
+            modifier: 'planned'
         },
         description: 'Копатель офлайн'
     }

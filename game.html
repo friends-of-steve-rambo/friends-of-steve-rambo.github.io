@@ -22,8 +22,8 @@
             <p>Такой игры нет. <a href="index.html">Вернуться на главную</a>.</p>
         </div>
 
-        <!-- Шаблон страницы игры: статика из data/games.js,
-             сборы — из data/donations.js -->
+        <!-- Шаблон страницы игры: каталог из data/games.js,
+             сборы и серверы — из data/donations.js -->
         <article class="server-card" data-role="game-page" data-fund-widget hidden>
             <header class="server-card__header">
                 <h1 class="server-card__title">
@@ -38,21 +38,33 @@
             <!-- Ссылки на актуальные данные сервера в его репозитории -->
             <p class="note game-sources" data-role="game-sources" hidden></p>
 
-            <!-- Сбор по месяцам -->
+            <!-- Точные даты работы сервера и обратный отсчёт -->
+            <div class="server-term" data-role="server-term" hidden>
+                <div class="server-term__info">
+                    <span class="server-term__label">Период работы сервера</span>
+                    <span class="server-term__dates" data-role="server-term-dates"></span>
+                </div>
+                <div class="server-term__countdown" data-role="server-term-countdown">
+                    <strong class="server-term__days" data-role="server-term-days"></strong>
+                    <span class="server-term__days-label" data-role="server-term-days-label"></span>
+                </div>
+            </div>
+
+            <!-- Сборы -->
             <section class="fund-section" data-role="monthly-block">
                 <div class="section-head">
                     <h2 class="section-title" id="game-monthly-title">
                         <button class="section-toggle" type="button" id="game-monthly-toggle"
                                 data-role="section-toggle" aria-expanded="true"
                                 aria-controls="game-monthly-body">
-                            Сбор по месяцам
+                            Сборы
                         </button>
                     </h2>
                 </div>
 
                 <div class="section-body" id="game-monthly-body" role="region"
                      aria-labelledby="game-monthly-toggle">
-                    <div class="month-tabs" role="tablist" aria-label="Выбор месяца" data-role="month-tabs"></div>
+                    <div class="month-tabs" role="tablist" aria-label="Выбор сбора" data-role="month-tabs"></div>
 
                     <div class="month-panel" id="game-month-panel" role="tabpanel" data-role="month-panel">
                         <div class="month-panel__head">
@@ -64,7 +76,7 @@
                             <div class="progress-bar"
                                  data-role="month-progress-bar"
                                  role="progressbar"
-                                 aria-label="Сбор за выбранный месяц"
+                                 aria-label="Сбор за выбранный период"
                                  aria-valuemin="0"
                                  aria-valuemax="0"
                                  aria-valuenow="0">
@@ -79,7 +91,7 @@
                                 Как задонатить?
                             </a>
                             <a class="progress-hint" href="rules.html">
-                                Правила сбора и голосования
+                                Правила сбора
                             </a>
                             <span class="hosting-hint" data-role="game-hosting" hidden>
                                 Выбранный хостинг:
@@ -103,27 +115,26 @@
                         </dl>
 
                         <p class="note month-pending-note" data-role="month-pending-note" hidden>
-                            Цель на этот месяц ещё не задана.
+                            Цель этого сбора ещё не задана.
                         </p>
 
-                        <h4 class="month-panel__subtitle">Список молодцов этого месяца</h4>
+                        <p class="note month-carry-note" data-role="month-carry-note" hidden></p>
+
+                        <h4 class="month-panel__subtitle">Список молодцов этого сбора</h4>
                         <div class="donators-list" data-role="month-donators">
                             <p class="empty-state">Загрузка...</p>
                         </div>
 
                         <div class="piggy-block" data-role="month-piggy" hidden>
                             <h4 class="piggy-block__title">🐷 Копилка</h4>
-                            <p class="note">
-                                Сверх цели собрано <strong data-role="month-piggy-total">0</strong> руб. — эта сумма попала в копилку и распределена пропорционально вкладам. Её можно перенести на следующий месяц, на другую игру или направить на улучшение хостинга:
-                            </p>
-                            <div class="donators-list" data-role="month-piggy-list"></div>
+                            <p class="note" data-role="month-piggy-note"></p>
                         </div>
                     </div>
                 </div>
             </section>
 
             <p class="note fund-empty" data-role="fund-empty" hidden>
-                Сборы ещё не открыты. Как только появится цель на месяц, здесь появятся прогресс и список донатеров.
+                Сборы ещё не открыты. Как только появится цель сбора, здесь появятся прогресс и список донатеров.
             </p>
         </article>
 
