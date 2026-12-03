@@ -4,23 +4,24 @@
 
 :root {
     --bg-color: #15171b;
-    --bg-glow: rgba(255, 70, 85, 0.10);
-    --card-bg: #1f2228;
-    --card-bg-alt: rgba(0, 0, 0, 0.22);
+    --bg-glow: rgba(255, 70, 85, 0.09);
+    --card-bg: #1d2026;
+    --card-bg-alt: rgba(0, 0, 0, 0.18);
     --surface-hover: rgba(255, 255, 255, 0.04);
     --accent-color: #ff4655;
-    --accent-soft: rgba(255, 70, 85, 0.14);
+    --accent-soft: rgba(255, 70, 85, 0.13);
     --success-color: #7bd88f;
+    --warning-color: #f2c94c;
     --text-color: #f2f4f6;
-    --text-secondary: #a9b0b8;
-    --text-muted: #7b838d;
-    --border-color: #343941;
-    --border-strong: #454c56;
-    --radius: 10px;
+    --text-secondary: #b1b8c0;
+    --text-muted: #8b939d;
+    --border-color: #30353d;
+    --border-strong: #474e58;
+    --radius: 12px;
     --radius-sm: 8px;
-    --radius-lg: 16px;
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.24);
+    --radius-pill: 999px;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.2);
     --max-width: 900px;
 }
 
@@ -28,7 +29,6 @@
     box-sizing: border-box;
 }
 
-/* Атрибут hidden должен побеждать любые display из наших правил */
 [hidden] {
     display: none !important;
 }
@@ -38,23 +38,48 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 24px;
     background-color: var(--bg-color);
     background-image: radial-gradient(900px 420px at 50% -160px, var(--bg-glow), transparent 70%);
     background-repeat: no-repeat;
     color: var(--text-color);
-    margin: 0;
-    padding: 20px;
+    font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
-a {
-    color: var(--accent-color);
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3,
+h4 {
     line-height: 1.25;
+}
+
+ul,
+ol {
+    padding-left: 1.25em;
+}
+
+li + li {
+    margin-top: 5px;
+}
+
+a {
+    color: var(--accent-color);
+    text-underline-offset: 3px;
 }
 
 :focus-visible {
@@ -72,33 +97,41 @@ h1, h2, h3 {
    ============================================================ */
 
 .site-header {
-    text-align: center;
-    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.site-header h1 {
-    margin: 0 0 8px;
+.site-brand {
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
 }
 
-.site-header p {
-    margin: 0;
-    color: var(--text-secondary);
+.site-brand:hover {
+    color: var(--accent-color);
 }
 
 .site-nav {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 20px;
+    gap: 6px;
 }
 
 .site-nav a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 6px 14px;
+    padding: 5px 11px;
     border: 1px solid var(--border-color);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-decoration: none;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
@@ -110,43 +143,71 @@ h1, h2, h3 {
 }
 
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 20px;
-    padding: 7px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    color: var(--text-secondary);
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
     text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    transition: color 0.2s;
 }
 
 .back-link:hover {
     color: var(--text-color);
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
 }
 
-/* На странице игры в шапке остаётся только навигация:
-   название сервера показывает сама карточка */
-body[data-page="game"] .site-header {
+/* ============================================================
+   Общие заголовки и текстовые блоки
+   ============================================================ */
+
+.page-intro {
     margin-bottom: 24px;
 }
 
-body[data-page="game"] .site-header .site-nav {
-    margin-top: 0;
+.page-intro h1 {
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    letter-spacing: -0.02em;
 }
 
-/* Игры с таким id нет в data/games.js */
-.game-error h1 {
-    margin: 0 0 8px;
-    font-size: 1.5rem;
+.page-intro__lead {
+    margin-top: 5px;
+    color: var(--text-secondary);
 }
 
-.game-error p {
-    margin: 0;
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.section-head .note {
+    font-size: 0.85rem;
+}
+
+.note {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+}
+
+.placeholder {
+    color: var(--text-secondary);
+    font-style: italic;
+    opacity: 0.75;
+}
+
+.empty-state {
+    padding: 10px 0;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -155,50 +216,45 @@ body[data-page="game"] .site-header .site-nav {
 
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
 }
 
 .game-card {
+    position: relative;
     display: flex;
     flex-direction: column;
+    padding: 20px;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s, border-color 0.2s;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
 .game-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 70, 85, 0.5);
+    transform: translateY(-2px);
+    border-color: rgba(255, 70, 85, 0.45);
 }
 
-/* Закрытая или не запланированная игра */
 .game-card--closed {
-    background-color: #1b1d21;
+    background-color: #191b1f;
     border-style: dashed;
-    opacity: 0.72;
+    opacity: 0.75;
 }
 
 .game-card--closed:hover {
     opacity: 1;
-    border-color: rgba(255, 70, 85, 0.45);
+    border-color: rgba(255, 70, 85, 0.4);
 }
 
-.game-card--closed .button {
-    background-color: #4a4a4a;
-    color: var(--text-secondary);
-}
-
-.game-card--closed .button:hover {
-    filter: none;
-    color: var(--text-color);
+.game-card .status-badge {
+    align-self: flex-start;
 }
 
 .game-card h2 {
-    margin: 12px 0 8px;
+    margin: 14px 0 6px;
+    font-size: 1.2rem;
 }
 
 .game-card h2 a {
@@ -206,202 +262,83 @@ body[data-page="game"] .site-header .site-nav {
     text-decoration: none;
 }
 
-.game-card h2 a:hover {
-    color: var(--accent-color);
+/* Вся карточка — одна ссылка: отдельная кнопка дублировала бы заголовок. */
+.game-card h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.game-card h2 a:focus-visible {
+    outline: none;
+}
+
+.game-card h2 a:focus-visible::after {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+    border-radius: var(--radius);
 }
 
 .game-card p {
-    margin: 0 0 20px;
+    flex: 1 1 auto;
+    margin-bottom: 16px;
     color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
-.game-card .button {
+.game-card__cta {
     margin-top: auto;
-    align-self: flex-start;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
-/* В карточке бейдж не должен растягиваться на всю ширину */
-.game-card .status-badge {
-    align-self: flex-start;
+.game-card:hover .game-card__cta {
+    color: var(--accent-color);
+}
+
+.game-card__arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.game-card:hover .game-card__arrow {
+    transform: translateX(2px);
 }
 
 /* Общий топ донатеров на главной */
 .home-top {
-    margin-top: 32px;
-    margin-bottom: 0;
+    margin-top: 36px;
 }
 
 .home-top .section-head {
-    margin-bottom: 8px;
-}
-
-.home-top > .note {
-    margin: 0 0 14px;
-}
-
-.button {
-    display: inline-block;
-    padding: 10px 18px;
-    background-color: var(--accent-color);
-    color: var(--text-color);
-    border-radius: 6px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: filter 0.2s, transform 0.2s;
-}
-
-.button:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
+    margin-bottom: 10px;
 }
 
 /* ============================================================
-   Карточка сервера
+   Бейджи статусов
    ============================================================ */
-
-.server-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    margin-bottom: 30px;
-    box-shadow: var(--shadow);
-}
-
-/* Шапка страницы сервера: иконка, название, бейдж статуса */
-
-.server-card__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 16px;
-    margin: 0 0 16px;
-}
-
-.server-card__title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-    margin: 0;
-    font-size: 1.55rem;
-}
-
-.server-card__name {
-    overflow-wrap: anywhere;
-}
-
-.server-card__description {
-    margin: 0 0 24px;
-    color: var(--text-secondary);
-}
-
-/* Ссылки на актуальные данные сервера: настройки, моды и т. п. */
-.game-sources {
-    margin: -12px 0 24px;
-}
-
-/* Точные даты работы сервера и крупный обратный отсчёт */
-.server-term {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin: 0 0 24px;
-    padding: 14px 18px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--surface-hover);
-}
-
-.server-term__info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.server-term__label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.server-term__dates {
-    color: var(--text-secondary);
-}
-
-.server-term__countdown {
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-}
-
-.server-term__days {
-    font-size: 2rem;
-    line-height: 1;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--accent-color);
-}
-
-.server-term__days-label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.server-term--upcoming .server-term__days {
-    color: #f2c94c;
-}
-
-.server-term--expired .server-term__days {
-    color: var(--text-muted);
-}
-
-.server-card__emoji {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    background: var(--card-bg-alt);
-    font-size: 1.5rem;
-    line-height: 1;
-}
-
-.server-card__header .status-badge {
-    flex: 0 1 auto;
-    margin-left: auto;
-    text-align: center;
-}
 
 .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 12px;
+    gap: 6px;
+    padding: 4px 10px;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface-hover);
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.3;
 }
 
 .status-badge::before {
     content: '';
     flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
 }
@@ -431,32 +368,152 @@ body[data-page="game"] .site-header .site-nav {
 }
 
 /* ============================================================
-   Сбор средств
+   Страница игры: шапка сервера
    ============================================================ */
 
-.section-title {
+.game-page {
+    min-width: 0;
+}
+
+.game-hero {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.game-hero__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+.game-hero__title {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    gap: 12px;
+    min-width: 0;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    letter-spacing: -0.02em;
+}
+
+.game-hero__name {
+    overflow-wrap: anywhere;
+}
+
+.game-hero__emoji {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg-alt);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.game-hero__description {
+    max-width: 65ch;
     color: var(--text-secondary);
 }
 
-.section-title::before {
-    content: '';
-    flex: 0 0 auto;
-    width: 3px;
-    height: 14px;
-    border-radius: 2px;
-    background: var(--accent-color);
+.game-sources {
+    font-size: 0.88rem;
 }
 
-/* Заголовок-кнопка сворачиваемой секции: вся подпись кликабельна,
-   шеврон показывает состояние, фокус и клавиатура работают нативно. */
+.game-sources a {
+    color: var(--text-secondary);
+    text-decoration-color: rgba(177, 184, 192, 0.45);
+}
+
+.game-sources a:hover {
+    color: var(--accent-color);
+    text-decoration-color: currentColor;
+}
+
+/* Точные даты работы сервера и обратный отсчёт */
+.server-term {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.server-term__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.server-term__label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.server-term__dates {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.server-term__countdown {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.server-term__days {
+    color: var(--accent-color);
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.server-term__days-label {
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.server-term--upcoming .server-term__days {
+    color: var(--warning-color);
+}
+
+.server-term--expired .server-term__days {
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   Сбор средств
+   ============================================================ */
+
+.fund-section {
+    margin-bottom: 0;
+}
+
+/* «Сборы» — тихая подпись секции, чтобы не спорить с названием сбора. */
+.fund-section .section-title {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .section-toggle {
     display: inline-flex;
     align-items: center;
@@ -472,7 +529,6 @@ body[data-page="game"] .site-header .site-nav {
     color: inherit;
     font: inherit;
     letter-spacing: inherit;
-    text-transform: inherit;
     text-align: left;
     cursor: pointer;
     transition: color 0.2s, background-color 0.2s;
@@ -499,54 +555,25 @@ body[data-page="game"] .site-header .site-nav {
     transform: rotate(-45deg);
 }
 
-/* В свёрнутом виде заголовку не нужен отступ под скрытый контент */
-.is-collapsed > .section-head,
-.is-collapsed > .section-title {
+.is-collapsed > .section-head {
     margin-bottom: 0;
-}
-
-.section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-
-.section-head .section-title {
-    margin-bottom: 0;
-}
-
-.fund-section {
-    margin-bottom: 28px;
-}
-
-.fund-section:last-of-type {
-    margin-bottom: 0;
-}
-
-.fund-empty {
-    padding: 18px;
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-sm);
-    text-align: center;
 }
 
 /* Полоса сбора */
 .progress-row {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .progress-bar {
     position: relative;
     flex: 1 1 auto;
-    height: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    height: 10px;
     overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .progress-fill {
@@ -554,31 +581,72 @@ body[data-page="game"] .site-header .site-nav {
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #4caf50, #8ef08e);
-    box-shadow: 0 0 12px rgba(140, 240, 140, 0.3);
+    box-shadow: 0 0 12px rgba(140, 240, 140, 0.25);
     transition: width 1s ease-in-out;
-}
-
-/* Справка о выбранном хостинге рядом со ссылками на правила */
-.hosting-hint {
-    color: var(--text-muted);
-    font-size: 0.85rem;
 }
 
 .progress-percent {
     flex: 0 0 auto;
     min-width: 4ch;
-    text-align: right;
+    color: var(--text-color);
     font-size: 0.95rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Итоги сбора: одна строка с разделителями вместо трёх карточек */
+.fund-stats {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    margin: 18px 0 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fund-stat {
+    min-width: 0;
+    padding: 0 16px;
+    border-left: 1px solid var(--border-color);
+}
+
+.fund-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.fund-stat dt {
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fund-stat dd {
     color: var(--text-color);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.fund-stat:first-child dd {
+    font-size: 1.45rem;
+}
+
+.fund-stat .unit {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .progress-hints {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
-    margin-top: 8px;
+    margin-top: 12px;
 }
 
 .progress-hint {
@@ -586,7 +654,7 @@ body[data-page="game"] .site-header .site-nav {
     color: var(--text-secondary);
     font-size: 0.85rem;
     text-decoration: underline;
-    text-decoration-color: rgba(169, 176, 184, 0.45);
+    text-decoration-color: rgba(177, 184, 192, 0.45);
     text-underline-offset: 3px;
     transition: color 0.2s, text-decoration-color 0.2s;
 }
@@ -597,7 +665,6 @@ body[data-page="game"] .site-header .site-nav {
     text-decoration-color: currentColor;
 }
 
-/* Главный призыв рядом с прогрессом — акцентный цвет палитры */
 .progress-hint--primary {
     color: var(--accent-color);
     font-weight: 600;
@@ -610,85 +677,86 @@ body[data-page="game"] .site-header .site-nav {
     text-decoration-color: var(--accent-color);
 }
 
-/* Итоги сбора: собрано / осталось / цель */
-.fund-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 16px 0 0;
-}
-
-.fund-stat {
+/* Переносы из копилки прошлых сборов */
+.month-carry-note {
+    margin-top: 14px;
     padding: 12px 14px;
-    border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     background: var(--surface-hover);
 }
 
-.fund-stat dt {
-    margin-bottom: 2px;
+.month-carry-note__label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
 }
 
-.fund-stat dd {
+.transfer-list {
     margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-color);
+    padding: 0;
+    list-style: none;
 }
 
-.fund-stat .unit {
-    font-size: 0.8rem;
-    font-weight: 600;
+.transfer-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     color: var(--text-secondary);
+    font-size: 0.88rem;
 }
 
-.month-pending-note,
-.month-carry-note {
-    margin: 12px 0 0;
+.transfer-list li + li {
+    margin-top: 3px;
+}
+
+.transfer-list__amount {
+    color: var(--text-color);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Копилка: излишек сверх цели */
 .piggy-block {
-    margin: 16px 0 0;
-    padding: 14px 16px;
-    border: 1px solid rgba(242, 201, 76, 0.32);
-    border-left: 3px solid #f2c94c;
-    border-radius: var(--radius-sm);
-    background: rgba(242, 201, 76, 0.1);
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--warning-color);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: rgba(242, 201, 76, 0.08);
 }
 
 .piggy-block__title {
-    margin: 0 0 6px;
-    font-size: 0.95rem;
-    color: #f2c94c;
+    margin-bottom: 3px;
+    color: var(--warning-color);
+    font-size: 0.85rem;
+    font-weight: 700;
 }
 
 .piggy-block .note {
-    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
 
 /* Переключатель сборов */
 .month-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 16px;
 }
 
 .month-tab {
-    padding: 6px 14px;
+    padding: 5px 12px;
     border: 1px solid var(--border-color);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -704,17 +772,11 @@ body[data-page="game"] .site-header .site-nav {
     border-color: var(--accent-color);
 }
 
-.month-tab:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-}
-
-/* Панель выбранного сбора */
+/* Панель выбранного сбора: без второй рамки внутри страницы */
 .month-panel {
-    padding: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    background: var(--card-bg-alt);
+    padding: 0;
+    border: 0;
+    background: none;
 }
 
 .month-panel__head {
@@ -722,41 +784,40 @@ body[data-page="game"] .site-header .site-nav {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px 12px;
+    margin-bottom: 14px;
 }
 
 .month-panel__head h3 {
-    margin: 0;
     font-size: 1.05rem;
 }
 
 .month-panel__subtitle {
-    margin: 24px 0 10px;
+    margin: 24px 0 8px;
+    color: var(--text-color);
     font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-secondary);
 }
 
 /* Состояние сбора: идёт / цель достигнута / закрыт / нет цели */
 .collect-state {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 4px 12px;
+    gap: 6px;
+    padding: 4px 10px;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface-hover);
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
 .collect-state::before {
     content: '';
     flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
 }
@@ -782,16 +843,16 @@ body[data-page="game"] .site-header .site-nav {
     border-style: dashed;
 }
 
-/* Списки донатеров */
+/* ============================================================
+   Списки донатеров
+   ============================================================ */
+
 .donators-list {
-    padding: 6px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--card-bg-alt);
+    border-top: 1px solid var(--border-color);
 }
 
 .donators-list > .empty-state {
-    padding: 12px 10px;
+    padding: 12px 0;
 }
 
 .donators {
@@ -806,12 +867,12 @@ body[data-page="game"] .site-header .site-nav {
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
-    border-radius: var(--radius-sm);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     isolation: isolate;
 }
 
-.donator + .donator {
-    margin-top: 2px;
+.donator:last-child {
+    border-bottom: 0;
 }
 
 /* Полоска-доля от максимального взноса в списке */
@@ -819,8 +880,7 @@ body[data-page="game"] .site-header .site-nav {
     position: absolute;
     inset: 0 auto 0 0;
     width: 0;
-    border-radius: inherit;
-    background: linear-gradient(90deg, rgba(255, 70, 85, 0.22), rgba(255, 70, 85, 0.04));
+    background: linear-gradient(90deg, rgba(255, 70, 85, 0.10), rgba(255, 70, 85, 0.02));
     transition: width 0.6s ease;
     z-index: -1;
 }
@@ -830,19 +890,19 @@ body[data-page="game"] .site-header .site-nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.07);
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
 .donator--place-1 .donator__rank {
     background: rgba(242, 201, 76, 0.18);
-    color: #f2c94c;
+    color: var(--warning-color);
 }
 
 .donator--place-2 .donator__rank {
@@ -869,7 +929,6 @@ body[data-page="game"] .site-header .site-nav {
     white-space: nowrap;
 }
 
-/* Пояснение под именем (например, разбивка по играм в общем топе) */
 .donator__meta {
     display: flex;
     flex-wrap: wrap;
@@ -877,8 +936,8 @@ body[data-page="game"] .site-header .site-nav {
 }
 
 .donator__note {
-    font-size: 0.78rem;
     color: var(--text-muted);
+    font-size: 0.78rem;
 }
 
 .donator__amount {
@@ -888,11 +947,6 @@ body[data-page="game"] .site-header .site-nav {
     white-space: nowrap;
 }
 
-.empty-state {
-    margin: 0;
-    color: var(--text-secondary);
-}
-
 /* Постраничная выдача донатеров */
 .donators-pagination {
     display: flex;
@@ -900,8 +954,8 @@ body[data-page="game"] .site-header .site-nav {
     align-items: center;
     justify-content: space-between;
     gap: 8px 12px;
-    margin-top: 4px;
-    padding: 10px 8px 4px;
+    margin-top: 8px;
+    padding-top: 12px;
     border-top: 1px solid var(--border-color);
 }
 
@@ -912,6 +966,7 @@ body[data-page="game"] .site-header .site-nav {
     background: transparent;
     color: var(--text-color);
     font: inherit;
+    font-size: 0.85rem;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
@@ -931,27 +986,39 @@ body[data-page="game"] .site-header .site-nav {
     font-size: 0.85rem;
 }
 
-ul {
-    padding-left: 20px;
+/* ============================================================
+   Правила и текстовые страницы
+   ============================================================ */
+
+.prose {
+    max-width: 70ch;
+}
+
+.prose p {
     color: var(--text-secondary);
 }
 
-li {
-    margin-bottom: 8px;
+.prose p + p,
+.prose p + ul,
+.prose ul + p {
+    margin-top: 14px;
 }
 
-.note {
+.prose ul {
     color: var(--text-secondary);
-    font-size: 0.9em;
 }
 
-/* Страница контактов: лендинг без карточки */
+.prose strong {
+    color: var(--text-color);
+}
+
+/* Страница контактов */
 .contacts-hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    margin: 12px 0 40px;
-    padding: clamp(20px, 4vw, 40px) 0;
+    margin-bottom: 24px;
+    padding: 24px 0 8px;
 }
 
 .contacts-hero::before {
@@ -961,24 +1028,23 @@ li {
     left: 50%;
     z-index: -1;
     transform: translate(-50%, -50%) rotate(-8deg);
-    font-size: clamp(12rem, 40vw, 26rem);
-    font-weight: 900;
-    line-height: 0.7;
-    letter-spacing: -0.1em;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 70, 85, 0.14);
+    font-size: clamp(10rem, 34vw, 21rem);
+    font-weight: 900;
+    letter-spacing: -0.1em;
+    line-height: 0.7;
+    -webkit-text-stroke: 1px rgba(255, 70, 85, 0.12);
     pointer-events: none;
-    white-space: nowrap;
     user-select: none;
+    white-space: nowrap;
 }
 
 .contacts-hero__title {
-    margin: 0;
-    color: var(--text-color);
-    font-size: clamp(1.5rem, 5vw, 3.2rem);
+    max-width: 16ch;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
     font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
 }
 
 .contacts-hero__line {
@@ -988,40 +1054,27 @@ li {
 .contacts-hero__line--no {
     color: var(--accent-color);
     font-style: italic;
-    text-shadow: 0 0 30px rgba(255, 70, 85, 0.35);
+    text-shadow: 0 0 30px rgba(255, 70, 85, 0.3);
 }
 
 .contacts-hero__line--aside {
-    margin-top: 0.35em;
+    margin-top: 0.4em;
     color: var(--text-secondary);
-    font-size: 0.48em;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-}
-
-.contacts-hero__line--shout {
-    margin-top: 0.28em;
-    color: var(--accent-color);
-    font-size: 0.72em;
-    line-height: 1.1;
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
 }
 
 .contacts-hero__caption {
     display: inline-block;
-    margin: clamp(26px, 5vw, 42px) 0 0;
-    padding: 10px 16px;
+    margin-top: 26px;
+    padding: 9px 15px;
     border: 1px dashed var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--surface-hover);
     color: var(--text-secondary);
     font-size: 0.9rem;
-    transform: rotate(-2deg);
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.contacts-hero__caption:hover {
-    border-color: var(--accent-color);
-    transform: rotate(0);
 }
 
 .contacts-hero__caption a {
@@ -1036,110 +1089,48 @@ li {
     color: var(--accent-color);
 }
 
+/* ============================================================
+   Служебные состояния и футер
+   ============================================================ */
+
+.game-error,
+.fund-empty {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--card-bg-alt);
+}
+
+.game-error h1 {
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+}
+
+.fund-empty {
+    margin-top: 20px;
+    border-style: dashed;
+    text-align: center;
+}
+
 .not-found {
     text-align: center;
 }
 
-/* Заглушки для текста, который ещё не заполнен */
-.placeholder {
-    color: var(--text-secondary);
-    font-style: italic;
-    opacity: 0.75;
+.not-found .page-intro {
+    margin-bottom: 16px;
 }
 
 .site-footer {
-    margin-top: 40px;
-    padding-top: 20px;
+    margin-top: 48px;
+    padding-top: 18px;
     border-top: 1px solid var(--border-color);
-    text-align: center;
     color: var(--text-muted);
-    font-size: 0.85em;
-}
-
-.site-footer p {
-    margin: 0;
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 .site-footer p + p {
-    margin-top: 6px;
-}
-
-/* Страница правил */
-.rules-content h2 {
-    margin: 32px 0 12px;
-}
-
-.rules-content h2:first-child {
-    margin-top: 0;
-}
-
-.rules-content h3 {
-    margin: 24px 0 10px;
-}
-
-.rules-content ul,
-.rules-content ol {
-    margin: 8px 0 16px;
-    color: var(--text-secondary);
-}
-
-.rules-content code {
-    padding: 1px 5px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-color);
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 0.92em;
-}
-
-.rules-content pre {
-    margin: 12px 0 18px;
-    padding: 14px 16px;
-    overflow-x: auto;
-    background: #16181c;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-}
-
-.rules-content pre code {
-    padding: 0;
-    background: transparent;
-    font-size: 0.86em;
-    line-height: 1.55;
-    white-space: pre;
-}
-
-.rules-content .table-wrap {
-    margin: 12px 0 18px;
-    overflow-x: auto;
-}
-
-.rules-content table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9em;
-}
-
-.rules-content th,
-.rules-content td {
-    padding: 8px 10px;
-    border: 1px solid var(--border-color);
-    text-align: left;
-    vertical-align: top;
-}
-
-.rules-content th {
-    background: var(--card-bg-alt);
-    color: var(--text-color);
-    font-weight: 600;
-}
-
-.rules-content td {
-    color: var(--text-secondary);
-}
-
-.rules-content strong {
-    color: var(--text-color);
+    margin-top: 4px;
 }
 
 /* ============================================================
@@ -1147,7 +1138,7 @@ li {
    ============================================================ */
 
 @media (max-width: 560px) {
-    .fund-stats {
+    .game-grid {
         grid-template-columns: 1fr;
     }
 
@@ -1161,8 +1152,32 @@ li {
         text-align: left;
     }
 
-    .month-panel {
-        padding: 16px;
+    .fund-stats {
+        grid-template-columns: 1fr;
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .fund-stat {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .fund-stat:first-child dd {
+        font-size: 1.15rem;
+    }
+
+    .fund-stat:last-child {
+        border-bottom: 0;
+    }
+
+    .fund-stat dd {
+        margin-top: 0;
     }
 }
 
@@ -1171,18 +1186,28 @@ li {
         padding: 14px;
     }
 
-    .server-card {
-        padding: 18px;
+    .site-header {
+        margin-bottom: 24px;
+    }
+
+    .site-brand {
+        font-size: 0.95rem;
+    }
+
+    .month-panel {
+        padding: 0;
     }
 
     .progress-row {
         gap: 10px;
     }
 
-    /* На узком экране подпись о полном взносе только мешает:
-       строка списка переносится и становится вдвое выше. */
+    .donator {
+        padding: 10px 8px;
+    }
+
     .donator__note {
-        display: none;
+        font-size: 0.75rem;
     }
 }
 

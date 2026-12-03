@@ -11,25 +11,28 @@
 
 <div class="container">
     <header class="site-header">
-        <h1>Стив Рембо и его игровые сервера</h1>
-
+        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
     <main>
+        <div class="page-intro">
+            <h1>Игровые серверы</h1>
+        </div>
+
         <section class="game-grid" data-role="game-grid" aria-label="Список игровых серверов"></section>
 
         <!-- Общий топ донатеров: сумма по всем играм и сборам -->
-        <section class="server-card home-top" data-role="global-top" aria-labelledby="home-donators-title" hidden>
+        <section class="home-top" data-role="global-top" aria-labelledby="home-donators-title" hidden>
             <div class="section-head">
-                <h2 class="section-title" id="home-donators-title">Топ донатеров за всё время</h2>
+                <h2 class="section-title" id="home-donators-title">Топ друзей Стива Рембо</h2>
+                <p class="note">За все время</p>
             </div>
-            <p class="note">Сумма по всем серверам и сборам.</p>
             <div class="donators-list" data-role="global-donators"></div>
         </section>
 
         <noscript>
-            <p class="note">Для отображения списка игр включите JavaScript.</p>
+            <p class="note">Для игр и сборов нужен JavaScript.</p>
         </noscript>
     </main>
 
@@ -42,7 +45,9 @@
         <span class="status-badge" data-role="card-status"></span>
         <h2><a data-role="card-link"></a></h2>
         <p class="placeholder" data-role="card-description"></p>
-        <a class="button" data-role="card-button">Подробнее →</a>
+        <span class="game-card__cta" aria-hidden="true">
+            Открыть <span class="game-card__arrow">→</span>
+        </span>
     </article>
 </template>
 

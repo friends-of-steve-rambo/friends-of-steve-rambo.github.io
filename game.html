@@ -11,37 +11,40 @@
 
 <div class="container">
     <header class="site-header">
+        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
     <main>
         <a class="back-link" href="index.html">← Все серверы</a>
 
-        <div class="note game-error" data-role="game-error" hidden>
+        <div class="game-error" data-role="game-error" hidden>
             <h1>Игра не найдена</h1>
             <p>Такой игры нет. <a href="index.html">Вернуться на главную</a>.</p>
         </div>
 
         <!-- Шаблон страницы игры: каталог из data/games.js,
              сборы и серверы — из data/donations.js -->
-        <article class="server-card" data-role="game-page" data-fund-widget hidden>
-            <header class="server-card__header">
-                <h1 class="server-card__title">
-                    <span class="server-card__emoji" data-role="game-emoji" aria-hidden="true"></span>
-                    <span class="server-card__name" data-role="game-card-title"></span>
-                </h1>
-                <span class="status-badge" data-role="game-status"></span>
+        <article class="game-page" data-role="game-page" data-fund-widget hidden>
+            <header class="game-hero">
+                <div class="game-hero__title-row">
+                    <h1 class="game-hero__title">
+                        <span class="game-hero__emoji" data-role="game-emoji" aria-hidden="true"></span>
+                        <span class="game-hero__name" data-role="game-card-title"></span>
+                    </h1>
+                    <span class="status-badge" data-role="game-status"></span>
+                </div>
+
+                <p class="game-hero__description placeholder" data-role="game-description">[Заполнить: краткое описание сервера]</p>
+
+                <!-- Ссылки на актуальные данные сервера в его репозитории -->
+                <p class="note game-sources" data-role="game-sources" hidden></p>
             </header>
-
-            <p class="server-card__description placeholder" data-role="game-description">[Заполнить: краткое описание сервера]</p>
-
-            <!-- Ссылки на актуальные данные сервера в его репозитории -->
-            <p class="note game-sources" data-role="game-sources" hidden></p>
 
             <!-- Точные даты работы сервера и обратный отсчёт -->
             <div class="server-term" data-role="server-term" hidden>
                 <div class="server-term__info">
-                    <span class="server-term__label">Период работы сервера</span>
+                    <span class="server-term__label">Период работы</span>
                     <span class="server-term__dates" data-role="server-term-dates"></span>
                 </div>
                 <div class="server-term__countdown" data-role="server-term-countdown">
@@ -85,61 +88,56 @@
                             <span class="progress-percent" data-role="month-progress-percent" aria-hidden="true"></span>
                         </div>
 
+                        <dl class="fund-stats">
+                            <div class="fund-stat">
+                                <dt>Собрано</dt>
+                                <dd><strong data-role="month-collected">0</strong> <span class="unit">₽</span></dd>
+                            </div>
+                            <div class="fund-stat">
+                                <dt>Осталось собрать</dt>
+                                <dd><strong data-role="month-remaining">0</strong> <span class="unit" data-role="month-remaining-unit">₽</span></dd>
+                            </div>
+                            <div class="fund-stat">
+                                <dt>Цель</dt>
+                                <dd><strong data-role="month-target">0</strong> <span class="unit" data-role="month-target-unit">₽</span></dd>
+                            </div>
+                        </dl>
+
                         <div class="progress-hints">
                             <a class="progress-hint progress-hint--primary" href="contacts.html"
                                data-role="month-donate-link">
-                                Как задонатить?
+                                Как донатить?
                             </a>
                             <a class="progress-hint" href="rules.html">
                                 Правила сбора
                             </a>
-                            <span class="hosting-hint" data-role="game-hosting" hidden>
-                                Выбранный хостинг:
-                                <a class="progress-hint" data-role="game-hosting-link"></a>
-                            </span>
                         </div>
 
-                        <dl class="fund-stats">
-                            <div class="fund-stat">
-                                <dt>Собрано</dt>
-                                <dd><strong data-role="month-collected">0</strong> <span class="unit">руб.</span></dd>
-                            </div>
-                            <div class="fund-stat">
-                                <dt>Осталось собрать</dt>
-                                <dd><strong data-role="month-remaining">0</strong> <span class="unit" data-role="month-remaining-unit">руб.</span></dd>
-                            </div>
-                            <div class="fund-stat">
-                                <dt>Цель</dt>
-                                <dd><strong data-role="month-target">0</strong> <span class="unit" data-role="month-target-unit">руб.</span></dd>
-                            </div>
-                        </dl>
-
-                        <p class="note month-pending-note" data-role="month-pending-note" hidden>
-                            Цель этого сбора ещё не задана.
-                        </p>
-
-                        <p class="note month-carry-note" data-role="month-carry-note" hidden></p>
-
-                        <h4 class="month-panel__subtitle">Список молодцов этого сбора</h4>
-                        <div class="donators-list" data-role="month-donators">
-                            <p class="empty-state">Загрузка...</p>
+                        <div class="month-carry-note" data-role="month-carry-note" hidden>
+                            <span class="month-carry-note__label">Из копилки</span>
+                            <ul class="transfer-list" data-role="month-carry-list"></ul>
                         </div>
 
                         <div class="piggy-block" data-role="month-piggy" hidden>
                             <h4 class="piggy-block__title">🐷 Копилка</h4>
                             <p class="note" data-role="month-piggy-note"></p>
                         </div>
+
+                        <h4 class="month-panel__subtitle">Кто поддержал</h4>
+                        <div class="donators-list" data-role="month-donators">
+                            <p class="empty-state">Загрузка...</p>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <p class="note fund-empty" data-role="fund-empty" hidden>
-                Сборы ещё не открыты. Как только появится цель сбора, здесь появятся прогресс и список донатеров.
+                Сборы пока не открыты. Здесь появятся прогресс и донатеры.
             </p>
         </article>
 
         <noscript>
-            <p class="note">Для отображения страницы игры включите JavaScript.</p>
+            <p class="note">Для страницы игры нужен JavaScript.</p>
         </noscript>
     </main>
 

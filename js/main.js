@@ -25,6 +25,10 @@
         month: 'long',
         year: 'numeric'
     });
+    var dayMonthFormatter = new Intl.DateTimeFormat('ru-RU', {
+        day: 'numeric',
+        month: 'long'
+    });
     var DONATORS_PER_PAGE = 10;
 
     // --------------------------------------------------------
@@ -143,7 +147,6 @@
             var status = card.querySelector('[data-role="card-status"]');
             var link = card.querySelector('[data-role="card-link"]');
             var description = card.querySelector('[data-role="card-description"]');
-            var button = card.querySelector('[data-role="card-button"]');
             var serverInfo = getServerInfo(game, getActiveCollection(game));
 
             if (status) {
@@ -166,10 +169,6 @@
                 } else {
                     description.textContent = '[Заполнить: краткое описание сервера]';
                 }
-            }
-
-            if (button) {
-                button.href = getGameUrl(game);
             }
 
             grid.appendChild(card);
@@ -232,47 +231,11 @@
         // Сбрасываем класс, чтобы при переключении сбора не остался
         // модификатор предыдущего статуса.
         el.className = 'status-badge';
-        el.textContent = status ? status.text : '';
+        el.textContent = status && status.text ? status.text : '';
+        el.hidden = !el.textContent;
 
         if (status && status.modifier) {
             el.classList.add('status-badge--' + status.modifier);
-        }
-    }
-
-    // Необязательная справка: выбранный хостинг и ссылка на его тариф.
-    function renderHosting(serverInfo) {
-        var hint = document.querySelector('[data-role="game-hosting"]');
-
-        if (!hint) {
-            return;
-        }
-
-        var link = hint.querySelector('[data-role="game-hosting-link"]');
-        var hosting = serverInfo.hosting;
-
-        if (!hosting || !hosting.name) {
-            hint.hidden = true;
-
-            if (link) {
-                link.textContent = '';
-                link.removeAttribute('href');
-            }
-
-            return;
-        }
-
-        hint.hidden = false;
-
-        if (link) {
-            link.textContent = hosting.name;
-
-            if (hosting.url) {
-                link.href = hosting.url;
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-            } else {
-                link.removeAttribute('href');
-            }
         }
     }
 
@@ -289,7 +252,7 @@
     }
 
     // Ссылки на репозиторий и актуальные данные сервера (настройки,
-    // моды и т. п.). Сами данные живут в репозитории сервера,
+    // моды, хостинг и т. п.). Сами данные живут в репозитории сервера,
     // чтобы не дублировать их в data/games.js.
     function renderSources(serverInfo) {
         var el = document.querySelector('[data-role="game-sources"]');
@@ -298,21 +261,31 @@
             return;
         }
 
-        var sources = (Array.isArray(serverInfo.sources) ? serverInfo.sources : [])
+        var items = (Array.isArray(serverInfo.sources) ? serverInfo.sources : [])
             .filter(function (source) {
                 return source && source.url;
             });
 
-        el.textContent = '';
-        el.hidden = sources.length === 0;
+        var hosting = serverInfo.hosting;
 
-        if (sources.length === 0) {
-            return;
+        if (hosting && hosting.name) {
+            items = items.concat([{
+                name: 'Хостинг: ' + hosting.name,
+                url: hosting.url
+            }]);
         }
 
-        sources.forEach(function (source, index) {
+        el.textContent = '';
+        el.hidden = items.length === 0;
+
+        items.forEach(function (source, index) {
             if (index > 0) {
                 el.appendChild(document.createTextNode(' · '));
+            }
+
+            if (!source.url) {
+                el.appendChild(document.createTextNode(source.name || 'Источник'));
+                return;
             }
 
             var link = document.createElement('a');
@@ -387,13 +360,22 @@
         return dateFormatter.format(date).replace(/\s*г\.\s*$/, '');
     }
 
+    function formatDayMonth(parts) {
+        var date = new Date(parts.year, parts.month - 1, parts.day);
+
+        return dayMonthFormatter.format(date);
+    }
+
     function formatPeriod(period) {
         var from = parseDateOnly(period && period.from);
         var until = parseDateOnly(period && period.until);
 
         if (from && until) {
-            return 'с ' + formatDateParts(from) + ' по ' +
-                formatDateParts(until) + ' (не включительно)';
+            // В пределах одного года год указываем один раз.
+            return from.year === until.year
+                ? formatDayMonth(from) + ' – ' + formatDayMonth(until) +
+                    ' ' + until.year
+                : formatDateParts(from) + ' – ' + formatDateParts(until);
         }
 
         if (from) {
@@ -401,7 +383,7 @@
         }
 
         if (until) {
-            return 'до ' + formatDateParts(until) + ' (не включительно)';
+            return 'до ' + formatDateParts(until);
         }
 
         return '';
@@ -477,7 +459,7 @@
             label = pluralizeDays(days, ['день', 'дня', 'дней']) + ' до запуска';
         } else if (state.status === 'expired') {
             days = 0;
-            label = 'дней осталось';
+            label = 'период закончился';
         } else {
             days = Math.max(state.daysLeft, 0);
 
@@ -511,7 +493,6 @@
         }
 
         renderSources(serverInfo);
-        renderHosting(serverInfo);
         renderServerTerm(serverInfo.period);
     }
 
@@ -845,13 +826,27 @@
         });
 
         return Array.from(byName.values()).map(function (entry) {
+            var byGame = Array.from(entry.byGame, function (pair) {
+                return { name: pair[0], amount: pair[1] };
+            }).sort(function (a, b) {
+                return b.amount - a.amount || a.name.localeCompare(b.name, 'ru');
+            });
+            var note = '';
+
+            if (byGame.length === 1) {
+                // Одна игра — сумма уже стоит справа, хватит названия.
+                note = byGame[0].name;
+            } else if (byGame.length > 1) {
+                note = byGame.map(function (gameEntry) {
+                    return gameEntry.name + ' — ' +
+                        formatMoney(gameEntry.amount) + ' ₽';
+                }).join(' · ');
+            }
+
             return {
                 name: entry.name,
                 amount: entry.amount,
-                // Расшифровка, сколько человек внёс по каждой игре.
-                note: Array.from(entry.byGame, function (pair) {
-                    return pair[0] + ' ' + formatMoney(pair[1]) + ' руб.';
-                }).join(' · ')
+                note: note
             };
         }).sort(function (a, b) {
             return b.amount - a.amount || a.name.localeCompare(b.name, 'ru');
@@ -908,7 +903,7 @@
         item.appendChild(info);
 
         amount.className = 'donator__amount';
-        amount.textContent = formatMoney(entry.amount) + ' руб.';
+        amount.textContent = formatMoney(entry.amount) + ' ₽';
         item.appendChild(amount);
 
         return item;
@@ -926,7 +921,7 @@
             empty.className = 'empty-state';
             empty.textContent = options && options.emptyText
                 ? options.emptyText
-                : 'Станьте первым, кто поддержит сервер!';
+                : 'Донатов пока нет.';
             container.appendChild(empty);
             return;
         }
@@ -983,8 +978,8 @@
                 ));
             });
 
-            status.textContent = 'Страница ' + (currentPage + 1) + ' из ' + pageCount +
-                ' · всего ' + donators.length;
+            status.textContent = (start + 1) + '–' +
+                Math.min(end, donators.length) + ' из ' + donators.length;
             prevButton.disabled = currentPage === 0;
             nextButton.disabled = currentPage === pageCount - 1;
         }
@@ -1022,9 +1017,12 @@
 
         if (bar) {
             bar.setAttribute('aria-valuemax', String(safeTarget));
-            bar.setAttribute('aria-valuenow', String(safeCollected));
+            // Значение не может быть больше максимума, даже если сбор перевыполнен.
+            bar.setAttribute('aria-valuenow', String(
+                safeTarget > 0 ? Math.min(safeCollected, safeTarget) : 0
+            ));
             bar.setAttribute('aria-valuetext', safeTarget > 0
-                ? formatMoney(safeCollected) + ' из ' + formatMoney(safeTarget) + ' руб.'
+                ? formatMoney(safeCollected) + ' из ' + formatMoney(safeTarget) + ' ₽'
                 : 'Цель не задана');
         }
 
@@ -1061,13 +1059,13 @@
         var remainingUnit = panel.querySelector('[data-role="month-remaining-unit"]');
         var targetEl = panel.querySelector('[data-role="month-target"]');
         var targetUnit = panel.querySelector('[data-role="month-target-unit"]');
-        var pendingNote = panel.querySelector('[data-role="month-pending-note"]');
         var stateEl = panel.querySelector('[data-role="month-state"]');
         var donateLink = panel.querySelector('[data-role="month-donate-link"]');
         var percentEl = panel.querySelector('[data-role="month-progress-percent"]');
         var piggyBlock = panel.querySelector('[data-role="month-piggy"]');
         var piggyNote = panel.querySelector('[data-role="month-piggy-note"]');
         var carryNote = panel.querySelector('[data-role="month-carry-note"]');
+        var carryList = panel.querySelector('[data-role="month-carry-list"]');
 
         tabs.textContent = '';
 
@@ -1086,6 +1084,11 @@
             return tab;
         });
 
+        // Один сбор — вкладка не нужна: её подпись повторила бы заголовок.
+        var hasSeveralCollections = collections.length > 1;
+
+        tabs.hidden = !hasSeveralCollections;
+
         function selectCollection(index) {
             var collection = collections[index];
 
@@ -1100,11 +1103,16 @@
                 button.setAttribute('tabindex', selected ? '0' : '-1');
             });
 
-            panel.setAttribute('aria-labelledby', buttons[index].id);
+            if (hasSeveralCollections) {
+                panel.setAttribute('aria-labelledby', buttons[index].id);
+                panel.removeAttribute('aria-label');
+            } else {
+                panel.removeAttribute('aria-labelledby');
+                panel.setAttribute('aria-label', 'Сбор: ' + formatCollectionLabel(collection));
+            }
 
             if (titleEl) {
-                titleEl.textContent = 'Сбор на ' +
-                    formatCollectionLabel(collection).toLowerCase();
+                titleEl.textContent = formatCollectionLabel(collection);
             }
 
             var safeCollected = toNumber(collection.collected);
@@ -1160,23 +1168,26 @@
                 targetUnit.hidden = !hasTarget;
             }
 
-            if (pendingNote) {
-                pendingNote.hidden = hasTarget;
-            }
-
             // Переносы из копилки прошлых сборов.
             if (carryNote) {
-                if (collection.transfers.length === 0) {
-                    carryNote.hidden = true;
-                    carryNote.textContent = '';
-                } else {
-                    carryNote.hidden = false;
-                    carryNote.textContent = 'В том числе перенесено из копилки: ' +
-                        formatMoney(collection.transfersIn) + ' руб. (' +
-                        collection.transfers.map(function (transfer) {
-                            return getTransferLabel(transfer.from) + ' — ' +
-                                formatMoney(transfer.amount) + ' руб.';
-                        }).join('; ') + ').';
+                carryNote.hidden = collection.transfers.length === 0;
+
+                if (carryList) {
+                    carryList.textContent = '';
+
+                    collection.transfers.forEach(function (transfer) {
+                        var item = document.createElement('li');
+                        var source = document.createElement('span');
+                        var amount = document.createElement('span');
+
+                        source.className = 'transfer-list__source';
+                        source.textContent = getTransferLabel(transfer.from);
+                        amount.className = 'transfer-list__amount';
+                        amount.textContent = formatMoney(transfer.amount) + ' ₽';
+                        item.appendChild(source);
+                        item.appendChild(amount);
+                        carryList.appendChild(item);
+                    });
                 }
             }
 
@@ -1187,43 +1198,45 @@
             }
 
             if (piggyNote) {
-                var parts = [];
+                var sentences = [];
+                var labels = collection.outgoingTransfers.map(function (transfer) {
+                    return transfer.label;
+                });
+                var allTransferred = collection.outgoing > 0 &&
+                    collection.outgoing === collection.overflow &&
+                    collection.piggy === 0;
 
-                if (collection.overflow > 0) {
-                    parts.push('Сверх цели собрано ' +
-                        formatMoney(collection.overflow) + ' руб.');
+                if (allTransferred) {
+                    sentences.push(formatMoney(collection.overflow) +
+                        ' ₽ сверх цели — вся сумма перенесена: ' +
+                        labels.join(', ') + '.');
+                } else if (collection.outgoing > 0) {
+                    if (collection.overflow > 0) {
+                        sentences.push(formatMoney(collection.overflow) + ' ₽ сверх цели.');
+                    }
+
+                    sentences.push(formatMoney(collection.outgoing) +
+                        ' ₽ перенесено: ' + labels.join(', ') + '.');
+
+                    if (collection.piggy > 0) {
+                        sentences.push('В копилке осталось ' +
+                            formatMoney(collection.piggy) + ' ₽.');
+                    }
+                } else if (collection.overflow > 0) {
+                    sentences.push(formatMoney(collection.overflow) +
+                        ' ₽ сверх цели — деньги в копилке.');
                 }
 
-                if (collection.outgoing > 0) {
-                    parts.push('перенесено ' + formatMoney(collection.outgoing) +
-                        ' руб. (' + collection.outgoingTransfers.map(function (transfer) {
-                            return transfer.label + ' — ' +
-                                formatMoney(transfer.amount) + ' руб.';
-                        }).join('; ') + ')');
-                }
-
-                if (collection.piggy > 0) {
-                    parts.push('остаток в копилке: ' +
-                        formatMoney(collection.piggy) + ' руб.');
-                }
-
-                piggyNote.textContent = parts.length > 0
-                    ? parts.join(' · ') + '.'
-                    : '';
+                piggyNote.textContent = sentences.join(' ');
             }
 
-            renderDonators(donatorsEl, collection.donators || [], {
-                emptyText: collection.transfersIn > 0
-                    ? 'Донатов пока нет — сбор пополнен переносом из копилки.'
-                    : ''
-            });
-
+            renderDonators(donatorsEl, collection.donators || []);
             if (onSelect) {
                 onSelect(collection);
             }
         }
 
-        tabs.addEventListener('click', function (event) {
+        tabs.onclick = function (event) {
             if (!(event.target instanceof Element)) {
                 return;
             }
@@ -1233,9 +1246,9 @@
             if (tab) {
                 selectCollection(Number(tab.dataset.monthIndex));
             }
-        });
+        };
 
-        tabs.addEventListener('keydown', function (event) {
+        tabs.onkeydown = function (event) {
             var handledKeys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
 
             if (handledKeys.indexOf(event.key) === -1) {
@@ -1258,7 +1271,7 @@
             buttons[nextIndex].focus();
             selectCollection(nextIndex);
             event.preventDefault();
-        });
+        };
 
         selectCollection(pickCollectionIndex(collections));
     }

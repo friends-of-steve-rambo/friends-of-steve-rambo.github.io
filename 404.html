@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <title>404 — Стив Рембо и его друзья</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/styles.css">
@@ -11,17 +12,23 @@
 
 <div class="container">
     <header class="site-header">
-        <h1>404</h1>
+        <a class="site-brand" href="/">Стив Рембо и его друзья</a>
+        <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
     <main class="not-found">
-        <p class="note">Тут ничего нет и не было.</p>
+        <div class="page-intro">
+            <h1>404</h1>
+            <p class="page-intro__lead">Тут ничего нет и не было.</p>
+        </div>
         <p><a href="/">Вернуться на главную</a></p>
     </main>
 
     <footer class="site-footer" data-role="site-footer"></footer>
 </div>
 
+<script src="/data/games.js" defer></script>
 <script src="/js/footer.js" defer></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>
