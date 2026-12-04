@@ -287,6 +287,12 @@ a {
     font-size: 0.95rem;
 }
 
+.game-card__term {
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
 .game-card__cta {
     margin-top: auto;
     color: var(--text-muted);
@@ -425,14 +431,19 @@ a {
     font-size: 0.88rem;
 }
 
+/* Ссылки-метаданные: без подчёркивания, чтобы строка не спорила
+   с разделителем ниже. Подчёркивание появляется только при наведении. */
 .game-sources a {
     color: var(--text-secondary);
-    text-decoration-color: rgba(177, 184, 192, 0.45);
+    text-decoration: none;
 }
 
-.game-sources a:hover {
+.game-sources a:hover,
+.game-sources a:focus-visible {
     color: var(--accent-color);
-    text-decoration-color: currentColor;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 /* Точные даты работы сервера и обратный отсчёт */

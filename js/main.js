@@ -147,6 +147,7 @@
             var status = card.querySelector('[data-role="card-status"]');
             var link = card.querySelector('[data-role="card-link"]');
             var description = card.querySelector('[data-role="card-description"]');
+            var term = card.querySelector('[data-role="card-term"]');
             var serverInfo = getServerInfo(game, getActiveCollection(game));
 
             if (status) {
@@ -154,6 +155,19 @@
 
                 if (serverInfo.status && serverInfo.status.modifier) {
                     card.classList.add('game-card--' + serverInfo.status.modifier);
+                }
+            }
+
+            // Сколько дней осталось у активного сервера. У запланированного
+            // и завершённого периода подпись не показываем.
+            if (term) {
+                var periodState = getPeriodState(serverInfo.period);
+
+                if (periodState && periodState.status === 'active' && periodState.hasEnd) {
+                    var daysLeft = Math.max(periodState.daysLeft, 0);
+
+                    term.textContent = daysLeft + ' ' + formatDaysLeft(daysLeft);
+                    term.hidden = false;
                 }
             }
 
@@ -354,6 +368,12 @@
         return forms[2];
     }
 
+    function formatDaysLeft(days) {
+        var noun = pluralizeDays(days, ['день', 'дня', 'дней']);
+
+        return noun + (noun === 'день' ? ' остался' : ' осталось');
+    }
+
     function formatDateParts(parts) {
         var date = new Date(parts.year, parts.month - 1, parts.day);
 
@@ -462,10 +482,7 @@
             label = 'период закончился';
         } else {
             days = Math.max(state.daysLeft, 0);
-
-            var noun = pluralizeDays(days, ['день', 'дня', 'дней']);
-
-            label = noun + (noun === 'день' ? ' остался' : ' осталось');
+            label = formatDaysLeft(days);
         }
 
         if (daysEl) {

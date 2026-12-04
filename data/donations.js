@@ -66,10 +66,6 @@ window.DONATIONS = {
             url: 'https://github.com/friends-of-steve-rambo/zomboid-docker'
           },
           {
-            name: 'Настройки сервера',
-            url: 'https://github.com/friends-of-steve-rambo/zomboid-docker/blob/main/config/server-default.pztemplate.json'
-          },
-          {
             name: 'Моды сервера',
             url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3826832497'
           }
