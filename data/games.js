@@ -24,14 +24,13 @@ window.GAMES = [
     },
 
     {
-        id: 'minecraft',
-        name: 'Minecraft',
-        serverTitle: 'OG Minecraft Server',
-        emoji: '⛏️',
+        id: 'nasosal2026',
+        name: 'Зимний конкурс NASOSAL2026',
+        serverTitle: 'Зимний конкурс NASOSAL2026',
+        emoji: '❄️',
         status: {
             text: 'Запланирован',
             modifier: 'planned'
-        },
-        description: 'Копатель офлайн'
+        }
     }
 ];

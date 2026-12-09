@@ -78,15 +78,19 @@ window.DONATIONS = {
     }
   ],
 
-  minecraft: [
+  nasosal2026: [
     {
-      id: '2027-01',
-      label: 'Январь 2027',
-      months: ['2027-01'],
-      target: 1000,
+      id: '2026-12',
+      label: 'Декабрь 2026 — январь 2027',
+      months: ['2026-12', '2027-01'],
+      target: 1100,
+      period: {
+        from: '2026-12-12',
+        until: '2027-01-11'
+      },
       server: {
-        serverTitle: 'OG Minecraft Server',
-        description: 'Копатель офлайн',
+        serverTitle: 'Зимний конкурс NASOSAL2026',
+        description: 'GTA: San Andreas Co-op, Skyrim Together, GTA V: FiveM, Valheim, Don\'t Starve, Minecraft',
         status: {
           text: 'Запланирован',
           modifier: 'planned'

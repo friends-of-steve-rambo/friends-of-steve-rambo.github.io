@@ -423,7 +423,6 @@ a {
 }
 
 .game-hero__description {
-    max-width: 65ch;
     color: var(--text-secondary);
 }
 
