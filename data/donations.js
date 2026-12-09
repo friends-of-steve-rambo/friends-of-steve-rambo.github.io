@@ -8,8 +8,10 @@
 //
 // Сбор:
 //   id        — уникальный в рамках игры;
-//   label     — подпись вкладки; если нет, собирается из months;
-//   months    — месяцы, которые покрывает сбор, ['ГГГГ-ММ', ...];
+//   label     — необязательная подпись вкладки; если нет,
+//               собирается из months или period;
+//   months    — необязательные месяцы сбора, ['ГГГГ-ММ', ...];
+//               если нет, выводятся из period;
 //   target    — общая цель на весь период, руб.;
 //   closed    — true, если сбор закрыт: показывается состояние
 //               «Сбор закрыт», ссылка «Как задонатить?» скрывается,
@@ -19,7 +21,9 @@
 //               until не включается в оплаченный период;
 //   server    — снимок сервера на момент сбора:
 //               { serverTitle, description, status, hosting, sources };
-//               незаполненные поля берутся из data/games.js;
+//               незаполненные поля берутся из data/games.js.
+//               status обычно не нужен: при наличии period
+//               он считается автоматически;
 //   donators  — кто внёс: { "name": "...", "amount": 500 };
 //   transfers — переносы из копилки прошлых сборов:
 //               [{ from: { game: 'zomboid', id: '2026-11' }, amount: 400 }].
@@ -41,8 +45,6 @@ window.DONATIONS = {
   zomboid: [
     {
       id: '2026-11',
-      label: 'Ноябрь–декабрь 2026',
-      months: ['2026-11', '2026-12'],
       target: 2100,
       closed: true,
       period: {
@@ -52,10 +54,6 @@ window.DONATIONS = {
       server: {
         serverTitle: 'Project Zomboid Server',
         description: 'Че ранарод погнали Nah00y: build 42',
-        status: {
-          text: 'Работает',
-          modifier: 'live'
-        },
         hosting: {
           name: 'HVDS-8G',
           url: 'https://hosting-vds.com/vds-russia'
@@ -81,8 +79,6 @@ window.DONATIONS = {
   nasosal2026: [
     {
       id: '2026-12',
-      label: 'Декабрь 2026 — январь 2027',
-      months: ['2026-12', '2027-01'],
       target: 1100,
       period: {
         from: '2026-12-12',
@@ -90,11 +86,7 @@ window.DONATIONS = {
       },
       server: {
         serverTitle: 'Зимний конкурс NASOSAL2026',
-        description: 'GTA: San Andreas Co-op, Skyrim Together, GTA V: FiveM, Valheim, Don\'t Starve, Minecraft',
-        status: {
-          text: 'Запланирован',
-          modifier: 'planned'
-        }
+        description: 'GTA: San Andreas Co-op, Skyrim Together, GTA V: FiveM, Valheim, Don\'t Starve, Minecraft'
       },
       transfers: [
         {

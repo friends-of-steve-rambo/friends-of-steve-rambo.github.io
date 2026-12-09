@@ -229,7 +229,8 @@ a {
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     box-shadow: var(--shadow-soft);
-    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s,
+        filter 0.2s, opacity 0.2s;
 }
 
 .game-card:hover {
@@ -237,15 +238,20 @@ a {
     border-color: rgba(255, 70, 85, 0.45);
 }
 
-.game-card--closed {
+/* Закрытый сбор и завершённый период — приглушённая карточка. */
+.game-card--closed,
+.game-card--expired {
     background-color: #191b1f;
     border-style: dashed;
     opacity: 0.75;
+    filter: grayscale(0.7);
 }
 
-.game-card--closed:hover {
+.game-card--closed:hover,
+.game-card--expired:hover {
     opacity: 1;
     border-color: rgba(255, 70, 85, 0.4);
+    filter: grayscale(0.3);
 }
 
 .game-card .status-badge {
@@ -349,7 +355,8 @@ a {
     background: currentColor;
 }
 
-.status-badge--dev {
+.status-badge--dev,
+.status-badge--soon {
     color: #ffb703;
     background: rgba(255, 183, 3, 0.12);
     border-color: rgba(255, 183, 3, 0.3);
@@ -367,10 +374,22 @@ a {
     border-color: rgba(158, 203, 255, 0.3);
 }
 
+.status-badge--ending {
+    color: #ffa94d;
+    background: rgba(255, 169, 77, 0.12);
+    border-color: rgba(255, 169, 77, 0.3);
+}
+
 .status-badge--closed {
     color: #ff9b9b;
     background: rgba(255, 155, 155, 0.1);
     border-color: rgba(255, 155, 155, 0.28);
+}
+
+.status-badge--expired {
+    color: var(--text-muted);
+    background: rgba(139, 147, 157, 0.1);
+    border-color: rgba(139, 147, 157, 0.28);
 }
 
 /* ============================================================

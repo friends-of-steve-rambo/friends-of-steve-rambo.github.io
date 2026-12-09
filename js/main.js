@@ -30,6 +30,9 @@
         month: 'long'
     });
     var DONATORS_PER_PAGE = 10;
+    // За сколько дней до старта или конца периода показывать «скоро»
+    // в статусе сервера.
+    var SOON_DAYS = 3;
 
     // --------------------------------------------------------
     // Общие помощники
@@ -158,15 +161,14 @@
                 }
             }
 
-            // Сколько дней осталось у активного сервера. У запланированного
-            // и завершённого периода подпись не показываем.
+            // Обратный отсчёт до запуска или до конца периода. Уже
+            // завершённый период на карточке не подписываем.
             if (term) {
                 var periodState = getPeriodState(serverInfo.period);
+                var countdown = getServerCountdown(periodState);
 
-                if (periodState && periodState.status === 'active' && periodState.hasEnd) {
-                    var daysLeft = Math.max(periodState.daysLeft, 0);
-
-                    term.textContent = daysLeft + ' ' + formatDaysLeft(daysLeft);
+                if (countdown) {
+                    term.textContent = countdown.days + ' ' + countdown.label;
                     term.hidden = false;
                 }
             }
@@ -224,16 +226,19 @@
     // поля берём из игры (обратная совместимость со старыми данными).
     function getServerInfo(game, collection) {
         var server = (collection && collection.server) || {};
+        var period = (collection && collection.period) || game.period || null;
 
         return {
             serverTitle: server.serverTitle || game.serverTitle || game.name,
             description: server.description != null
                 ? server.description
                 : game.description,
-            status: server.status || game.status,
+            // Статус считается по периоду; status в данных остаётся
+            // запасным вариантом для игр без дат.
+            status: getAutoStatus(getPeriodState(period), server.status || game.status),
             hosting: server.hosting || game.hosting,
             sources: server.sources || game.sources,
-            period: (collection && collection.period) || game.period || null
+            period: period
         };
     }
 
@@ -374,6 +379,30 @@
         return noun + (noun === 'день' ? ' остался' : ' осталось');
     }
 
+    // Подпись обратного отсчёта: до запуска или до конца периода.
+    // Для завершённого периода отсчёт не нужен.
+    function getServerCountdown(state) {
+        if (!state || !state.hasEnd || state.status === 'expired') {
+            return null;
+        }
+
+        if (state.status === 'upcoming') {
+            var daysUntilStart = Math.max(state.daysUntilStart, 0);
+
+            return {
+                days: daysUntilStart,
+                label: pluralizeDays(daysUntilStart, ['день', 'дня', 'дней']) + ' до запуска'
+            };
+        }
+
+        var daysLeft = Math.max(state.daysLeft, 0);
+
+        return {
+            days: daysLeft,
+            label: formatDaysLeft(daysLeft)
+        };
+    }
+
     function formatDateParts(parts) {
         var date = new Date(parts.year, parts.month - 1, parts.day);
 
@@ -436,6 +465,33 @@
         };
     }
 
+    // Статус сервера считается по периоду: до старта, во время работы
+    // и после завершения. За несколько дней до старта или конца
+    // показываем «скоро». Если периода нет, остаётся статус из данных.
+    function getAutoStatus(periodState, fallbackStatus) {
+        if (!periodState) {
+            return fallbackStatus || null;
+        }
+
+        if (periodState.status === 'upcoming') {
+            if (periodState.daysUntilStart <= SOON_DAYS) {
+                return { text: 'Скоро запуск', modifier: 'soon' };
+            }
+
+            return { text: 'Запланирован', modifier: 'planned' };
+        }
+
+        if (periodState.status === 'expired') {
+            return { text: 'Завершён', modifier: 'expired' };
+        }
+
+        if (periodState.hasEnd && periodState.daysLeft <= SOON_DAYS) {
+            return { text: 'Скоро завершится', modifier: 'ending' };
+        }
+
+        return { text: 'Работает', modifier: 'live' };
+    }
+
     function renderServerTerm(period) {
         var term = document.querySelector('[data-role="server-term"]');
 
@@ -463,34 +519,22 @@
             datesEl.textContent = formatPeriod(period);
         }
 
+        var countdown = getServerCountdown(state);
+
         if (countdownEl) {
-            countdownEl.hidden = !state.hasEnd;
+            countdownEl.hidden = !countdown;
         }
 
-        if (!state.hasEnd) {
+        if (!countdown) {
             return;
         }
 
-        var days = 0;
-        var label = '';
-
-        if (state.status === 'upcoming') {
-            days = Math.max(state.daysUntilStart, 0);
-            label = pluralizeDays(days, ['день', 'дня', 'дней']) + ' до запуска';
-        } else if (state.status === 'expired') {
-            days = 0;
-            label = 'период закончился';
-        } else {
-            days = Math.max(state.daysLeft, 0);
-            label = formatDaysLeft(days);
-        }
-
         if (daysEl) {
-            daysEl.textContent = String(days);
+            daysEl.textContent = String(countdown.days);
         }
 
         if (labelEl) {
-            labelEl.textContent = label;
+            labelEl.textContent = countdown.label;
         }
     }
 
@@ -594,20 +638,61 @@
         return Array.isArray(raw) ? raw : [];
     }
 
-    function normalizeMonths(rawCollection, id) {
-        var months = Array.isArray(rawCollection.months) ? rawCollection.months : [];
-        var normalized = months.map(function (month) {
-            return String(month);
-        }).filter(function (month) {
-            return /^\d{4}-\d{2}$/.test(month);
-        });
+    // Месяцы периода — от месяца начала до месяца окончания включительно.
+    function getMonthsFromPeriod(period) {
+        var from = parseDateOnly(period && period.from);
+        var until = parseDateOnly(period && period.until);
+        var start = from || until;
+        var end = until || from;
 
-        // Старые данные: если months нет, но id похож на месяц — берём его.
-        if (normalized.length === 0 && /^\d{4}-\d{2}$/.test(id)) {
-            normalized.push(id);
+        if (!start || !end) {
+            return [];
         }
 
-        return normalized.sort();
+        var months = [];
+        var year = start.year;
+        var month = start.month;
+
+        while (year < end.year || (year === end.year && month <= end.month)) {
+            months.push(year + '-' + (month < 10 ? '0' : '') + month);
+
+            // Защита от случайно огромного периода.
+            if (months.length >= 120) {
+                break;
+            }
+
+            month += 1;
+
+            if (month > 12) {
+                month = 1;
+                year += 1;
+            }
+        }
+
+        return months;
+    }
+
+    // Месяцы сбора: явные months, иначе выводим из period, иначе — из id.
+    function getCollectionMonths(collection) {
+        collection = collection || {};
+
+        var months = (Array.isArray(collection.months) ? collection.months : [])
+            .map(function (month) {
+                return String(month);
+            })
+            .filter(function (month) {
+                return /^\d{4}-\d{2}$/.test(month);
+            });
+
+        if (months.length === 0) {
+            months = getMonthsFromPeriod(collection.period);
+        }
+
+        if (months.length === 0 && /^\d{4}-\d{2}$/.test(collection.id)) {
+            months.push(String(collection.id));
+        }
+
+        return months.sort();
     }
 
     function normalizeTransfers(rawTransfers) {
@@ -689,7 +774,7 @@
         return {
             id: id,
             label: rawCollection.label ? String(rawCollection.label) : '',
-            months: normalizeMonths(rawCollection, id),
+            months: getCollectionMonths(rawCollection),
             closed: rawCollection.closed === true,
             target: target,
             period: rawCollection.period || null,
@@ -745,12 +830,14 @@
             return collection.label;
         }
 
-        var months = Array.isArray(collection.months) ? collection.months : [];
+        var months = getCollectionMonths(collection);
         var first = months[0] || collection.id;
 
         if (months.length > 1) {
+            var last = formatMonthId(months[months.length - 1]);
+
             return formatMonthId(first) + ' — ' +
-                formatMonthId(months[months.length - 1]);
+                last.charAt(0).toLowerCase() + last.slice(1);
         }
 
         return formatMonthId(first);
@@ -768,7 +855,7 @@
     }
 
     function getCollectionEnd(collection) {
-        var months = Array.isArray(collection.months) ? collection.months : [];
+        var months = getCollectionMonths(collection);
 
         return months.length > 0
             ? months[months.length - 1]
