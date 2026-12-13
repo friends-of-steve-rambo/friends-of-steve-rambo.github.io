@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гайд — Стив Рембо и его друзья</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="guide">
+
+<div class="container">
+    <header class="site-header">
+        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
+        <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
+    </header>
+
+    <main>
+        <a class="back-link" href="game.html#game=naperdel2027">← К конкурсу</a>
+
+        <div class="game-error" data-role="guide-error" hidden>
+            <h1>Гайд не найден</h1>
+            <p>Такой игры нет. <a href="game.html#game=naperdel2027">Вернуться к конкурсу</a>.</p>
+        </div>
+
+        <article class="prose guide-page" data-role="guide-page" hidden>
+            <div class="page-intro">
+                <h1 data-role="guide-title">—</h1>
+                <p class="page-intro__lead" data-role="guide-description"></p>
+            </div>
+
+            <h2>Настройка</h2>
+            <ul data-role="guide-setup"></ul>
+
+            <h2>Подключение</h2>
+            <dl class="guide-credentials">
+                <div>
+                    <dt>IP</dt>
+                    <dd data-role="guide-ip">уточняется</dd>
+                </div>
+                <div>
+                    <dt>Пароль</dt>
+                    <dd data-role="guide-password">уточняется</dd>
+                </div>
+            </dl>
+
+            <p class="note">Страница-заглушка — гайд и данные подключения появятся позже.</p>
+        </article>
+    </main>
+
+    <footer class="site-footer" data-role="site-footer"></footer>
+</div>
+
+<script src="data/games.js" defer></script>
+<script src="data/donations.js" defer></script>
+<script src="data/guides.js" defer></script>
+<script src="js/footer.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/guide.js" defer></script>
+</body>
+</html>

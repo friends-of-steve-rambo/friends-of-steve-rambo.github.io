@@ -445,6 +445,11 @@ a {
     color: var(--text-secondary);
 }
 
+.game-playlist__label {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
 .game-sources {
     font-size: 0.88rem;
 }
@@ -1039,6 +1044,44 @@ a {
 
 .prose strong {
     color: var(--text-color);
+}
+
+/* Страница-заглушка с гайдом */
+.guide-page h2 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.guide-credentials {
+    display: grid;
+    gap: 10px;
+}
+
+.guide-credentials > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+}
+
+.guide-credentials dt {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.guide-credentials dd {
+    color: var(--text-color);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: right;
 }
 
 /* Страница контактов */

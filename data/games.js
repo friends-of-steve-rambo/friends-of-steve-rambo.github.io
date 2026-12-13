@@ -27,9 +27,9 @@ window.GAMES = [
     },
 
     {
-        id: 'nasosal2026',
-        name: 'Зимний конкурс NASOSAL2026',
-        serverTitle: 'Зимний конкурс NASOSAL2026',
+        id: 'naperdel2027',
+        name: 'Зимний конкурс NAPERDEL 2027',
+        serverTitle: 'Зимний конкурс NAPERDEL 2027',
         emoji: '❄️'
     }
 ];

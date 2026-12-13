@@ -87,6 +87,10 @@
         return 'game.html#game=' + encodeURIComponent(game.id);
     }
 
+    function getGuideUrl(guideId) {
+        return 'guide.html#guide=' + encodeURIComponent(guideId);
+    }
+
     // --------------------------------------------------------
     // Навигация
     // --------------------------------------------------------
@@ -179,8 +183,10 @@
             }
 
             if (description) {
-                if (serverInfo.description) {
-                    description.textContent = serverInfo.description;
+                var descriptionText = getDescriptionText(serverInfo);
+
+                if (descriptionText) {
+                    description.textContent = descriptionText;
                     description.classList.remove('placeholder');
                 } else {
                     description.textContent = '[Заполнить: краткое описание сервера]';
@@ -238,8 +244,29 @@
             status: getAutoStatus(getPeriodState(period), server.status || game.status),
             hosting: server.hosting || game.hosting,
             sources: server.sources || game.sources,
-            period: period
+            period: period,
+            playlist: (collection && collection.playlist) || game.playlist || []
         };
+    }
+
+    // Текстовая версия списка игр — для карточки на главной.
+    function getPlaylistText(playlist) {
+        return (Array.isArray(playlist) ? playlist : []).map(function (group) {
+            var names = (Array.isArray(group.games) ? group.games : [])
+                .map(function (game) {
+                    return game.name;
+                })
+                .filter(Boolean)
+                .join(', ');
+
+            return group.label && names
+                ? group.label + ' — ' + names + '.'
+                : names;
+        }).filter(Boolean).join(' ');
+    }
+
+    function getDescriptionText(serverInfo) {
+        return getPlaylistText(serverInfo.playlist) || serverInfo.description || '';
     }
 
     function renderStatus(el, status) {
@@ -258,8 +285,52 @@
         }
     }
 
+    // Список игр со ссылками на гайды. Каждая группа — с новой строки.
+    function renderPlaylist(el, playlist) {
+        el.textContent = '';
+
+        playlist.forEach(function (group, groupIndex) {
+            if (groupIndex > 0) {
+                el.appendChild(document.createElement('br'));
+            }
+
+            if (group.label) {
+                var label = document.createElement('span');
+
+                label.className = 'game-playlist__label';
+                label.textContent = group.label + ' — ';
+                el.appendChild(label);
+            }
+
+            (Array.isArray(group.games) ? group.games : []).forEach(function (game, gameIndex) {
+                if (gameIndex > 0) {
+                    el.appendChild(document.createTextNode(', '));
+                }
+
+                if (!game.guide) {
+                    el.appendChild(document.createTextNode(game.name));
+                    return;
+                }
+
+                var link = document.createElement('a');
+
+                link.href = getGuideUrl(game.guide);
+                link.textContent = game.name;
+                el.appendChild(link);
+            });
+
+            el.appendChild(document.createTextNode('.'));
+        });
+    }
+
     // Описание сервера. Пустая строка показывается заглушкой.
     function renderDescription(el, serverInfo) {
+        if (Array.isArray(serverInfo.playlist) && serverInfo.playlist.length > 0) {
+            renderPlaylist(el, serverInfo.playlist);
+            el.classList.remove('placeholder');
+            return;
+        }
+
         if (!serverInfo.description) {
             el.textContent = '[Заполнить: краткое описание сервера]';
             el.classList.add('placeholder');
@@ -386,6 +457,11 @@
             return null;
         }
 
+        // Без даты старта обратный отсчёт показать не можем.
+        if (state.daysUntilStart === null) {
+            return null;
+        }
+
         if (state.status === 'upcoming') {
             var daysUntilStart = Math.max(state.daysUntilStart, 0);
 
@@ -473,16 +549,21 @@
             return fallbackStatus || null;
         }
 
+        if (periodState.status === 'expired') {
+            return { text: 'Завершён', modifier: 'expired' };
+        }
+
+        // Дата старта неизвестна, но период ещё не закончился.
+        if (periodState.daysUntilStart === null) {
+            return { text: 'Скоро запуск', modifier: 'soon' };
+        }
+
         if (periodState.status === 'upcoming') {
             if (periodState.daysUntilStart <= SOON_DAYS) {
                 return { text: 'Скоро запуск', modifier: 'soon' };
             }
 
             return { text: 'Запланирован', modifier: 'planned' };
-        }
-
-        if (periodState.status === 'expired') {
-            return { text: 'Завершён', modifier: 'expired' };
         }
 
         if (periodState.hasEnd && periodState.daysLeft <= SOON_DAYS) {
@@ -779,6 +860,7 @@
             target: target,
             period: rawCollection.period || null,
             server: rawCollection.server || null,
+            playlist: Array.isArray(rawCollection.playlist) ? rawCollection.playlist : null,
             donators: donators,
             transfers: transfers,
             donations: donations,

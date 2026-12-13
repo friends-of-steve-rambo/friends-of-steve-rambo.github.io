@@ -24,6 +24,9 @@
 //               незаполненные поля берутся из data/games.js.
 //               status обычно не нужен: при наличии period
 //               он считается автоматически;
+//   playlist  — игры конкурса со ссылками на гайды, необязательно:
+//               [{ label: 'Основные игры', games: [
+//                   { name: 'Minecraft', guide: 'minecraft' }] }];
 //   donators  — кто внёс: { "name": "...", "amount": 500 };
 //   transfers — переносы из копилки прошлых сборов:
 //               [{ from: { game: 'zomboid', id: '2026-11' }, amount: 400 }].
@@ -76,18 +79,37 @@ window.DONATIONS = {
     }
   ],
 
-  nasosal2026: [
+  naperdel2027: [
     {
       id: '2026-12',
+      // Пока нет даты старта, месяцы из period выводятся не полностью.
+      months: ['2026-12', '2027-01'],
       target: 1100,
+      // Дата старта пока неизвестна.
       period: {
-        from: '2026-12-12',
-        until: '2027-01-11'
+        until: '2027-01-14'
       },
       server: {
-        serverTitle: 'Зимний конкурс NASOSAL2026',
-        description: 'GTA: San Andreas Co-op, Skyrim Together, GTA V: FiveM, Valheim, Don\'t Starve, Minecraft'
+        serverTitle: 'Зимний конкурс NAPERDEL 2027'
       },
+      playlist: [
+        {
+          label: 'Основные игры',
+          games: [
+            { name: 'Minecraft', guide: 'minecraft' },
+            { name: 'GTA V FiveM', guide: 'gta-v-fivem' }
+          ]
+        },
+        {
+          label: 'Дополнительные развлечения',
+          games: [
+            { name: 'Valheim', guide: 'valheim' },
+            { name: 'Don\'t Starve', guide: 'dont-starve' },
+            { name: 'Skyrim Together', guide: 'skyrim-together' },
+            { name: 'GTA San Andreas Co-op', guide: 'gta-san-andreas-coop' }
+          ]
+        }
+      ],
       transfers: [
         {
           from: { game: 'zomboid', id: '2026-11' },
