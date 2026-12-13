@@ -3,19 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="text-scale" content="scale">
+    <meta name="theme-color" content="#008080">
     <title>Стив Рембо и его игровые сервера</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="index">
 
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+<div class="desktop-icons" data-role="desktop-icons"></div>
+
 <div class="container">
+    <div class="titlebar">
+        <span class="titlebar__icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Игровые серверы</span>
+        <span class="titlebar__buttons" aria-hidden="true">
+            <span class="titlebar__btn">_</span>
+            <span class="titlebar__btn">□</span>
+            <span class="titlebar__btn titlebar__btn--close">✕</span>
+        </span>
+    </div>
+
     <header class="site-header">
         <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <div class="page-intro">
             <h1>Игровые серверы</h1>
         </div>
@@ -39,6 +55,23 @@
     <footer class="site-footer" data-role="site-footer"></footer>
 </div>
 
+<!-- Панель задач -->
+<div class="taskbar">
+    <button class="start-button" type="button" data-role="start-button"
+            aria-expanded="false" aria-controls="start-menu">
+        <span class="start-button__flag" aria-hidden="true"></span>
+        <span>Пуск</span>
+    </button>
+
+    <div class="start-menu" id="start-menu" data-role="start-menu" hidden></div>
+
+    <div class="taskbar__windows" data-role="taskbar-windows"></div>
+
+    <div class="taskbar__tray">
+        <span class="taskbar__clock" data-role="taskbar-clock">--:--</span>
+    </div>
+</div>
+
 <!-- Шаблон карточки игры на главной -->
 <template id="game-card-template">
     <article class="game-card">
@@ -56,5 +89,6 @@
 <script src="data/donations.js" defer></script>
 <script src="js/footer.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/desktop.js" defer></script>
 </body>
 </html>

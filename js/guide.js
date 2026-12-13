@@ -83,6 +83,13 @@
             }
 
             document.title = 'Гайд не найден — Стив Рембо и его друзья';
+
+            var notFoundTitle = document.querySelector('[data-role="window-title"]');
+
+            if (notFoundTitle) {
+                notFoundTitle.textContent = 'Гайд не найден';
+            }
+
             return;
         }
 
@@ -91,6 +98,12 @@
         }
 
         document.title = guide.name + ' — гайд — Стив Рембо и его друзья';
+
+        var windowTitleEl = document.querySelector('[data-role="window-title"]');
+
+        if (windowTitleEl) {
+            windowTitleEl.textContent = guide.name;
+        }
 
         var titleEl = page.querySelector('[data-role="guide-title"]');
         var descriptionEl = page.querySelector('[data-role="guide-description"]');

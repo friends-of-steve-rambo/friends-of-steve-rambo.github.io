@@ -623,6 +623,12 @@
         var descriptionEl = document.querySelector('[data-role="game-description"]');
         var statusEl = document.querySelector('[data-role="game-status"]');
         var titleEl = document.querySelector('[data-role="game-card-title"]');
+        var windowTitleEl = document.querySelector('[data-role="window-title"]');
+
+        // Заголовок окна, как в настоящей ОС: имя текущего сервера.
+        if (windowTitleEl) {
+            windowTitleEl.textContent = serverInfo.serverTitle;
+        }
 
         if (descriptionEl) {
             renderDescription(descriptionEl, serverInfo);
@@ -651,6 +657,12 @@
 
         if (!game) {
             document.title = 'Игра не найдена — Стив Рембо и его друзья';
+
+            var windowTitle = document.querySelector('[data-role="window-title"]');
+
+            if (windowTitle) {
+                windowTitle.textContent = 'Игра не найдена';
+            }
 
             if (descriptionEl) {
                 descriptionEl.hidden = true;
@@ -1129,7 +1141,7 @@
         list.className = 'donators';
 
         pagination.className = 'donators-pagination';
-        pagination.setAttribute('role', 'navigation');
+        pagination.setAttribute('role', 'group');
         pagination.setAttribute('aria-label', 'Страницы списка донатеров');
 
         prevButton.type = 'button';
