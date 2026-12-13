@@ -20,7 +20,7 @@
 
         <div class="game-error" data-role="guide-error" hidden>
             <h1>Гайд не найден</h1>
-            <p>Такой игры нет. <a href="game.html#game=naperdel2027">Вернуться к конкурсу</a>.</p>
+            <p>По этой игре гайда пока нет. <a href="game.html#game=naperdel2027">Вернуться к конкурсу</a>.</p>
         </div>
 
         <article class="prose guide-page" data-role="guide-page" hidden>
@@ -29,22 +29,29 @@
                 <p class="page-intro__lead" data-role="guide-description"></p>
             </div>
 
-            <h2>Настройка</h2>
-            <ul data-role="guide-setup"></ul>
+            <div class="guide-grid">
+                <section class="guide-card" data-role="guide-requirements-block" hidden>
+                    <h2>Что понадобится</h2>
+                    <ul class="guide-list" data-role="guide-requirements"></ul>
+                </section>
 
-            <h2>Подключение</h2>
-            <dl class="guide-credentials">
-                <div>
-                    <dt>IP</dt>
-                    <dd data-role="guide-ip">уточняется</dd>
-                </div>
-                <div>
-                    <dt>Пароль</dt>
-                    <dd data-role="guide-password">уточняется</dd>
-                </div>
-            </dl>
+                <section class="guide-card" data-role="guide-links-block" hidden>
+                    <h2>Где скачать</h2>
+                    <ul class="guide-links" data-role="guide-links"></ul>
+                </section>
+            </div>
 
-            <p class="note">Страница-заглушка — гайд и данные подключения появятся позже.</p>
+            <section class="guide-card guide-card--steps" data-role="guide-setup-block" hidden>
+                <h2>Настройка</h2>
+                <ol class="guide-steps" data-role="guide-setup"></ol>
+            </section>
+
+            <section class="guide-card guide-card--connect">
+                <h2>Подключение</h2>
+                <p class="guide-address" data-role="guide-ip">уточняется</p>
+            </section>
+
+            <p class="guide-note" data-role="guide-note" hidden></p>
         </article>
     </main>
 

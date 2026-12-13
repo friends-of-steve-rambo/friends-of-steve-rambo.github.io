@@ -27,6 +27,7 @@
 //   playlist  — игры конкурса со ссылками на гайды, необязательно:
 //               [{ label: 'Основные игры', games: [
 //                   { name: 'Minecraft', guide: 'minecraft' }] }];
+//               без поля guide игра выводится текстом без ссылки;
 //   donators  — кто внёс: { "name": "...", "amount": 500 };
 //   transfers — переносы из копилки прошлых сборов:
 //               [{ from: { game: 'zomboid', id: '2026-11' }, amount: 400 }].
@@ -96,17 +97,17 @@ window.DONATIONS = {
         {
           label: 'Основные игры',
           games: [
-            { name: 'Minecraft', guide: 'minecraft' },
+            { name: 'Minecraft' },
             { name: 'GTA V FiveM', guide: 'gta-v-fivem' }
           ]
         },
         {
           label: 'Дополнительные развлечения',
           games: [
-            { name: 'Valheim', guide: 'valheim' },
-            { name: 'Don\'t Starve', guide: 'dont-starve' },
-            { name: 'Skyrim Together', guide: 'skyrim-together' },
-            { name: 'GTA San Andreas Co-op', guide: 'gta-san-andreas-coop' }
+            { name: 'Valheim' },
+            { name: 'Don\'t Starve' },
+            { name: 'Skyrim Together' },
+            { name: 'GTA San Andreas Co-op' }
           ]
         }
       ],

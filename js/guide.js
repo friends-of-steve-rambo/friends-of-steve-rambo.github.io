@@ -1,5 +1,5 @@
 // ============================================================
-// Страница-заглушка с гайдом по настройке игры.
+// Страница с гайдом по настройке игры.
 //
 // Игра берётся из хеша: guide.html#guide=<id>. Данные лежат
 // в data/guides.js (window.GUIDES).
@@ -18,6 +18,51 @@
         return hash.indexOf('guide=') === 0
             ? decodeURIComponent(hash.slice('guide='.length))
             : '';
+    }
+
+    function setHidden(el, hidden) {
+        if (el) {
+            el.hidden = hidden;
+        }
+    }
+
+    function renderList(el, items) {
+        if (!el) {
+            return;
+        }
+
+        el.textContent = '';
+
+        (Array.isArray(items) ? items : []).forEach(function (item) {
+            var li = document.createElement('li');
+
+            li.textContent = String(item);
+            el.appendChild(li);
+        });
+    }
+
+    function renderLinks(el, links) {
+        if (!el) {
+            return;
+        }
+
+        el.textContent = '';
+
+        (Array.isArray(links) ? links : []).forEach(function (item) {
+            if (!item || !item.url) {
+                return;
+            }
+
+            var li = document.createElement('li');
+            var link = document.createElement('a');
+
+            link.href = item.url;
+            link.textContent = item.label || item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            li.appendChild(link);
+            el.appendChild(li);
+        });
     }
 
     function renderGuide() {
@@ -49,9 +94,11 @@
 
         var titleEl = page.querySelector('[data-role="guide-title"]');
         var descriptionEl = page.querySelector('[data-role="guide-description"]');
-        var setupEl = page.querySelector('[data-role="guide-setup"]');
+        var requirements = Array.isArray(guide.requirements) ? guide.requirements : [];
+        var links = Array.isArray(guide.links) ? guide.links : [];
+        var setup = Array.isArray(guide.setup) ? guide.setup : [];
         var ipEl = page.querySelector('[data-role="guide-ip"]');
-        var passwordEl = page.querySelector('[data-role="guide-password"]');
+        var noteEl = page.querySelector('[data-role="guide-note"]');
 
         if (titleEl) {
             titleEl.textContent = guide.name;
@@ -65,19 +112,18 @@
             ipEl.textContent = guide.ip || 'уточняется';
         }
 
-        if (passwordEl) {
-            passwordEl.textContent = guide.password || 'уточняется';
-        }
+        setHidden(page.querySelector('[data-role="guide-requirements-block"]'), requirements.length === 0);
+        renderList(page.querySelector('[data-role="guide-requirements"]'), requirements);
 
-        if (setupEl) {
-            setupEl.textContent = '';
+        setHidden(page.querySelector('[data-role="guide-links-block"]'), links.length === 0);
+        renderLinks(page.querySelector('[data-role="guide-links"]'), links);
 
-            (Array.isArray(guide.setup) ? guide.setup : []).forEach(function (step) {
-                var item = document.createElement('li');
+        setHidden(page.querySelector('[data-role="guide-setup-block"]'), setup.length === 0);
+        renderList(page.querySelector('[data-role="guide-setup"]'), setup);
 
-                item.textContent = step;
-                setupEl.appendChild(item);
-            });
+        if (noteEl) {
+            noteEl.textContent = guide.note || '';
+            noteEl.hidden = !guide.note;
         }
 
         page.hidden = false;

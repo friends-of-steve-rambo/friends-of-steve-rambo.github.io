@@ -1046,42 +1046,155 @@ a {
     color: var(--text-color);
 }
 
-/* Страница-заглушка с гайдом */
-.guide-page h2 {
-    margin-top: 24px;
-    margin-bottom: 10px;
-    font-size: 1.1rem;
+/* Страница с гайдом */
+.guide-page {
+    max-width: none;
 }
 
-.guide-credentials {
+.guide-page .page-intro {
+    max-width: 70ch;
+}
+
+.guide-grid {
     display: grid;
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
 }
 
-.guide-credentials > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 14px;
+@media (max-width: 720px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.guide-card {
+    padding: 18px 20px;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--card-bg);
 }
 
-.guide-credentials dt {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+.guide-card h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
 }
 
-.guide-credentials dd {
+.guide-card--steps {
+    margin-top: 16px;
+}
+
+.guide-card--connect {
+    margin-top: 16px;
+}
+
+.guide-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-list li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--text-secondary);
+}
+
+.guide-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success-color);
+    font-weight: 700;
+}
+
+.guide-links {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--card-bg-alt);
     color: var(--text-color);
     font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.guide-links a::after {
+    content: '↗';
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.guide-links a:hover {
+    border-color: var(--accent-color);
+    background: var(--accent-soft);
+    color: var(--accent-color);
+}
+
+.guide-steps {
+    counter-reset: guide-step;
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+}
+
+.guide-steps li {
+    position: relative;
+    padding-left: 38px;
+    min-height: 26px;
+}
+
+.guide-steps li::before {
+    counter-increment: guide-step;
+    content: counter(guide-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.guide-card .guide-address {
+    margin: 0;
+    color: var(--text-color);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
     overflow-wrap: anywhere;
-    text-align: right;
+}
+
+.guide-note {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--warning-color);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--card-bg-alt);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
 }
 
 /* Страница контактов */
