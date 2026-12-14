@@ -98,7 +98,7 @@ window.DONATIONS = {
           label: 'Основные игры',
           games: [
             { name: 'Minecraft' },
-            { name: 'GTA V FiveM', guide: 'gta-v-fivem' }
+            // { name: 'GTA V FiveM', guide: 'gta-v-fivem' }
           ]
         },
         {
@@ -106,8 +106,8 @@ window.DONATIONS = {
           games: [
             { name: 'Valheim' },
             { name: 'Don\'t Starve' },
-            { name: 'Skyrim Together' },
-            { name: 'GTA San Andreas Co-op' }
+            { name: 'Skyrim Together', guide: 'skyrim-together' },
+            { name: 'GTA San Andreas Co-op', guide: 'gta-sa-coop' }
           ]
         }
       ],
