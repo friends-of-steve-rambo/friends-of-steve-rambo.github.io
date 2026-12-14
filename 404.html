@@ -12,31 +12,32 @@
 </head>
 <body data-page="404">
 
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
 <div class="desktop-icons" data-role="desktop-icons"></div>
 
 <div class="container">
     <div class="titlebar">
-        <span class="titlebar__icon" aria-hidden="true"></span>
-        <span class="titlebar__title" data-role="window-title">Ошибка 404</span>
+        <span class="titlebar__icon" data-role="window-icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Стив Рембо и его друзья</span>
         <span class="titlebar__buttons" aria-hidden="true">
-            <span class="titlebar__btn">_</span>
-            <span class="titlebar__btn">□</span>
-            <span class="titlebar__btn titlebar__btn--close">✕</span>
+            <span class="titlebar__btn titlebar__btn--min"></span>
+            <span class="titlebar__btn titlebar__btn--max"></span>
+            <span class="titlebar__btn titlebar__btn--close"></span>
         </span>
     </div>
 
     <header class="site-header">
-        <a class="site-brand" href="/">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
     <main class="not-found" id="main-content" tabindex="-1">
         <article class="dialog">
             <div class="titlebar" aria-hidden="true">
-                <span class="titlebar__icon"></span>
+                <span class="titlebar__icon" data-role="dialog-icon"></span>
                 <span class="titlebar__title">Ошибка</span>
                 <span class="titlebar__buttons">
-                    <span class="titlebar__btn titlebar__btn--close">✕</span>
+                    <span class="titlebar__btn titlebar__btn--close"></span>
                 </span>
             </div>
 
@@ -76,6 +77,7 @@
 
 <script src="/data/games.js" defer></script>
 <script src="/js/footer.js" defer></script>
+<script src="/js/icons.js" defer></script>
 <script src="/js/main.js" defer></script>
 <script src="/js/desktop.js" defer></script>
 </body>

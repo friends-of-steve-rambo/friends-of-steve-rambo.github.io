@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="text-scale" content="scale">
     <meta name="theme-color" content="#008080">
-    <title>Стив Рембо и его игровые сервера</title>
+    <title>Стив Рембо и его игровые серверы</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -17,17 +17,16 @@
 
 <div class="container">
     <div class="titlebar">
-        <span class="titlebar__icon" aria-hidden="true"></span>
-        <span class="titlebar__title" data-role="window-title">Игровые серверы</span>
+        <span class="titlebar__icon" data-role="window-icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Стив Рембо и его друзья</span>
         <span class="titlebar__buttons" aria-hidden="true">
-            <span class="titlebar__btn">_</span>
-            <span class="titlebar__btn">□</span>
-            <span class="titlebar__btn titlebar__btn--close">✕</span>
+            <span class="titlebar__btn titlebar__btn--min"></span>
+            <span class="titlebar__btn titlebar__btn--max"></span>
+            <span class="titlebar__btn titlebar__btn--close"></span>
         </span>
     </div>
 
     <header class="site-header">
-        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
@@ -75,19 +74,25 @@
 <!-- Шаблон карточки игры на главной -->
 <template id="game-card-template">
     <article class="game-card">
-        <span class="status-badge" data-role="card-status"></span>
-        <h2><a data-role="card-link"></a></h2>
-        <p class="placeholder" data-role="card-description"></p>
-        <span class="game-card__term" data-role="card-term" hidden></span>
-        <span class="game-card__cta" aria-hidden="true">
-            Открыть <span class="game-card__arrow">→</span>
-        </span>
+        <header class="game-card__header">
+            <span class="game-card__icon" data-role="card-icon" aria-hidden="true"></span>
+            <h2><a data-role="card-link"></a></h2>
+            <span class="status-badge" data-role="card-status"></span>
+        </header>
+        <div class="game-card__body">
+            <p class="placeholder" data-role="card-description"></p>
+            <div class="game-card__term" data-role="card-term" hidden></div>
+        </div>
+        <footer class="game-card__footer">
+            <span class="game-card__cta" aria-hidden="true">Открыть <span class="game-card__arrow">→</span></span>
+        </footer>
     </article>
 </template>
 
 <script src="data/games.js" defer></script>
 <script src="data/donations.js" defer></script>
 <script src="js/footer.js" defer></script>
+<script src="js/icons.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/desktop.js" defer></script>
 </body>

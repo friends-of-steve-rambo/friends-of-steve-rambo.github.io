@@ -239,23 +239,27 @@ main {
 }
 
 .titlebar__icon {
-    position: relative;
+    display: grid;
     flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
     overflow: hidden;
-    background: var(--face);
-    box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--white), 0 0 0 1px var(--ink);
+    background: transparent;
 }
 
-.titlebar__icon::before {
-    content: '';
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    left: 1px;
-    height: 4px;
-    background: var(--navy);
+.app-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: 100%;
+    shape-rendering: crispEdges;
+}
+
+.titlebar__icon .app-icon,
+.taskbar__item-icon .app-icon {
+    width: 1rem;
+    height: 1rem;
 }
 
 .titlebar__title {
@@ -272,55 +276,76 @@ main {
 .titlebar__buttons {
     display: flex;
     flex: 0 0 auto;
-    gap: 2px;
+    align-items: center;
+    gap: 0.125rem;
 }
 
+/* Кнопки заголовка рисуем сами: системные символы _ □ ✕
+   в разных шрифтах выглядят по-разному и «плывут» на Full HD. */
 .titlebar__btn {
-    display: grid;
-    place-items: center;
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
     width: 1rem;
     height: 0.875rem;
+    padding: 0;
+    overflow: hidden;
     background: var(--face);
-    color: var(--ink);
-    font-family: Tahoma, sans-serif;
-    font-size: 0.5625rem;
-    font-weight: 700;
-    line-height: 1;
     box-shadow: var(--bevel-raised);
 }
 
-.titlebar__btn--close {
-    margin-left: 2px;
+.titlebar__btn:active {
+    box-shadow: var(--bevel-pressed);
 }
 
-/* Меню окна: бренд-ссылка и навигация по играм */
+.titlebar__btn--min::before {
+    content: '';
+    position: absolute;
+    bottom: 0.1875rem;
+    left: 0.25rem;
+    width: 0.4375rem;
+    height: 0.125rem;
+    background: var(--ink);
+}
+
+.titlebar__btn--max::before {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 0.5625rem;
+    height: 0.5rem;
+    border: 1px solid var(--ink);
+    border-top-width: 2px;
+}
+
+.titlebar__btn--close::before,
+.titlebar__btn--close::after {
+    content: '';
+    position: absolute;
+    top: 0.375rem;
+    left: 0.1875rem;
+    width: 0.625rem;
+    height: 0.125rem;
+    background: var(--ink);
+    transform: rotate(45deg);
+}
+
+.titlebar__btn--close::after {
+    transform: rotate(-45deg);
+}
+
+/* Меню окна: навигация по играм. Название сайта живёт
+   только в заголовке окна, чтобы не дублироваться. */
 .site-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1px 2px;
+    gap: 1px;
     padding: 2px 4px;
     border-bottom: 1px solid var(--shadow);
     background: var(--face);
     box-shadow: inset 0 1px 0 var(--white);
-}
-
-.site-brand {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.5rem;
-    padding: 2px 8px;
-    color: var(--ink);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.site-brand:hover,
-.site-brand:focus-visible {
-    background: var(--navy);
-    color: var(--white);
-    text-decoration: none;
 }
 
 .site-nav {
@@ -346,8 +371,7 @@ main {
     text-decoration: none;
 }
 
-.site-nav a:focus-visible,
-.site-brand:focus-visible {
+.site-nav a:focus-visible {
     outline-color: var(--white);
 }
 
@@ -445,7 +469,10 @@ main {
 
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Минимальная ширина карточки задана в rem: при увеличенном
+       системном тексте карточки перестраиваются в одну колонку,
+       а не сжимаются до нечитаемой ширины. */
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     gap: 10px;
 }
 
@@ -453,15 +480,14 @@ main {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 14px;
+    min-width: 0;
+    padding: 2px;
     background: var(--face);
     box-shadow: var(--bevel-raised);
 }
 
 .game-card:hover {
-    background: #d4d0c8;
-    outline: 1px dotted var(--ink);
-    outline-offset: -5px;
+    background: var(--face-light);
 }
 
 .game-card--closed,
@@ -472,23 +498,56 @@ main {
 
 .game-card--closed:hover,
 .game-card--expired:hover {
-    background: #d4d0c8;
+    background: var(--face-light);
     filter: none;
 }
 
-.game-card .status-badge {
-    align-self: flex-start;
+.game-card__header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 9px 10px;
+    background: var(--face);
+    border-bottom: 1px solid var(--shadow);
+}
+
+.game-card__icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.game-card__glyph {
+    display: block;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    shape-rendering: crispEdges;
 }
 
 .game-card h2 {
-    margin: 12px 0 5px;
-    font-size: 0.9375rem;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
 .game-card h2 a {
+    display: block;
+    overflow-wrap: anywhere;
     color: var(--navy);
     text-decoration: none;
+}
+
+.game-card__header > .status-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
 }
 
 .game-card:hover h2 a {
@@ -508,26 +567,44 @@ main {
 
 .game-card h2 a:focus-visible::after {
     outline: 1px dotted var(--ink);
-    outline-offset: -5px;
+    outline-offset: -3px;
 }
 
-.game-card p {
+.game-card__body {
+    display: flex;
     flex: 1 1 auto;
-    margin-bottom: 12px;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px 12px 10px;
+}
+
+.game-card__body p {
+    flex: 1 1 auto;
+    margin: 0;
     color: var(--ink-soft);
     font-size: 0.75rem;
 }
 
 .game-card__term {
-    margin-bottom: 10px;
+    align-self: flex-start;
+    padding: 0;
     color: var(--ink-muted);
     font-size: 0.6875rem;
 }
 
+.game-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    padding: 7px 9px;
+    border-top: 1px solid var(--white);
+}
+
 .game-card__cta {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 3px 10px;
+    flex: 0 0 auto;
+    padding: 3px 9px;
     background: var(--face);
     color: var(--ink);
     font-size: 0.75rem;
@@ -572,8 +649,8 @@ main {
 .status-badge::before {
     content: '';
     flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
+    width: 0.4375rem;
+    height: 0.4375rem;
     background: var(--led, var(--shadow));
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
@@ -613,8 +690,8 @@ main {
 
 .game-hero {
     display: grid;
-    gap: 7px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
 .game-hero__title-row {
@@ -623,6 +700,9 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
+    padding: 2px 0 8px;
+    border-bottom: 1px solid var(--shadow);
+    box-shadow: 0 1px 0 var(--white);
 }
 
 .game-hero__title {
@@ -638,21 +718,42 @@ main {
     overflow-wrap: anywhere;
 }
 
-.game-hero__emoji {
+.game-hero__icon-wrap {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    background: var(--face);
-    font-size: 1.125rem;
-    line-height: 1;
-    box-shadow: var(--bevel-sunken);
+    width: 2rem;
+    height: 2rem;
+}
+
+.game-hero__glyph {
+    display: block;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    shape-rendering: crispEdges;
 }
 
 .game-hero__description {
     color: var(--ink-soft);
+}
+
+.game-hero__details {
+    display: grid;
+    gap: 6px;
+}
+
+.game-hero__description-panel {
+    padding: 0;
+}
+
+.game-hero__label {
+    margin-bottom: 4px;
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .game-playlist__label {
@@ -661,6 +762,9 @@ main {
 }
 
 .game-sources {
+    margin: 0;
+    padding: 5px 8px;
+    overflow-wrap: anywhere;
     font-size: 0.75rem;
 }
 
@@ -681,8 +785,8 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 18px;
-    padding: 9px 12px;
+    margin-bottom: 16px;
+    padding: 9px 10px;
     background: var(--white);
     box-shadow: var(--bevel-sunken);
 }
@@ -742,7 +846,7 @@ main {
    ------------------------------------------------------------ */
 
 .fund-section {
-    margin-bottom: 0;
+    padding: 0;
 }
 
 /* «Сборы» — тихая подпись секции. */
@@ -830,7 +934,11 @@ main {
 .month-panel {
     padding: 0;
     border: 0;
-    background: none;
+    background: transparent;
+}
+
+.collection-overview {
+    padding: 0;
 }
 
 .month-panel__head {
@@ -847,10 +955,19 @@ main {
 }
 
 .month-panel__subtitle {
-    margin: 18px 0 6px;
+    margin: 0 0 6px;
+    padding: 0 0 4px;
     color: var(--ink);
     font-size: 0.75rem;
     font-weight: 700;
+    border-bottom: 1px solid #c0c0c0;
+}
+
+.month-donators-panel {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--shadow);
+    box-shadow: 0 -1px 0 var(--white);
 }
 
 /* Состояние сбора: идёт / цель достигнута / закрыт / нет цели */
@@ -869,8 +986,8 @@ main {
 .collect-state::before {
     content: '';
     flex: 0 0 auto;
-    width: 7px;
-    height: 7px;
+    width: 0.4375rem;
+    height: 0.4375rem;
     background: var(--led, var(--shadow));
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
@@ -901,8 +1018,8 @@ main {
 .progress-bar {
     position: relative;
     flex: 1 1 auto;
-    height: 18px;
-    padding: 2px;
+    height: 1.125rem;
+    padding: 0.125rem;
     overflow: hidden;
     background: var(--white);
     box-shadow: var(--bevel-sunken);
@@ -934,22 +1051,18 @@ main {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr;
     margin-top: 12px;
-    padding: 8px 10px;
-    background: var(--white);
-    box-shadow: var(--bevel-sunken);
+    padding: 8px 0;
 }
 
 .fund-stat {
     min-width: 0;
     padding: 0 12px;
-    border-left: 1px solid #a0a0a0;
-    box-shadow: inset 1px 0 0 var(--white);
+    border-left: 1px solid var(--shadow);
 }
 
 .fund-stat:first-child {
     padding-left: 0;
     border-left: 0;
-    box-shadow: none;
 }
 
 .fund-stat dt {
@@ -1015,9 +1128,8 @@ main {
 /* Переносы из копилки прошлых сборов */
 .month-carry-note {
     margin-top: 12px;
-    padding: 8px 12px;
-    background: var(--white);
-    box-shadow: var(--bevel-sunken);
+    padding-top: 8px;
+    border-top: 1px dotted var(--shadow);
 }
 
 .month-carry-note__label {
@@ -1062,9 +1174,8 @@ main {
 /* Копилка: излишек сверх цели */
 .piggy-block {
     margin-top: 12px;
-    padding: 8px 12px;
-    background: #ffffcc;
-    box-shadow: var(--bevel-sunken);
+    padding-top: 8px;
+    border-top: 1px dotted var(--shadow);
 }
 
 .piggy-block__title {
@@ -1127,8 +1238,8 @@ main {
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 18px;
+    width: 1.25rem;
+    height: 1.125rem;
     background: var(--face);
     color: var(--ink);
     font-size: 0.6875rem;
@@ -1263,7 +1374,7 @@ main {
 
 .guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
     gap: 12px;
     margin-top: 18px;
 }
@@ -1292,15 +1403,19 @@ main {
 
 .guide-list {
     display: grid;
-    gap: 6px;
+    gap: 0.375rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* Галочка и текст — две колонки сетки. Так отступ под галочку
+   масштабируется вместе с текстом и не наезжает на него. */
 .guide-list li {
-    position: relative;
-    padding-left: 22px;
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.375rem;
+    padding-left: 0;
     color: var(--ink-soft);
 }
 
@@ -1311,15 +1426,13 @@ main {
 .guide-list li::before {
     content: '✓';
     content: '✓' / '';
-    position: absolute;
-    left: 2px;
     color: var(--success);
     font-weight: 700;
 }
 
 .guide-links {
     display: grid;
-    gap: 6px;
+    gap: 0.375rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1362,7 +1475,7 @@ main {
 
 .guide-steps {
     display: grid;
-    gap: 10px;
+    gap: 0.625rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1372,8 +1485,9 @@ main {
 
 .guide-steps li {
     position: relative;
-    min-height: 22px;
-    padding-left: 32px;
+    min-height: 1.375rem;
+    padding-left: 2rem;
+    overflow-wrap: anywhere;
 }
 
 .guide-steps li + li {
@@ -1388,8 +1502,8 @@ main {
     left: 0;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 20px;
+    width: 1.375rem;
+    height: 1.25rem;
     background: var(--navy);
     color: var(--white);
     font-size: 0.6875rem;
@@ -1446,8 +1560,8 @@ main {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     border: 1px solid var(--ink);
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff6b6b, #b00000 65%);
@@ -1455,6 +1569,16 @@ main {
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1;
+}
+
+.dialog__icon--info {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6aa8ff, #000080 68%);
+    color: var(--white);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 700;
 }
 
 .dialog__icon--warn {
@@ -1497,35 +1621,56 @@ main {
     box-shadow: var(--bevel-pressed);
 }
 
+.contacts-hero {
+    max-width: 460px;
+}
+
+.rules-window {
+    max-width: 540px;
+}
+
+.rules-window__content h1 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.rules-window__content p {
+    color: var(--ink-soft);
+}
+
+.rules-window__group {
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px solid var(--shadow);
+    box-shadow: 0 -1px 0 var(--white);
+}
+
+.rules-window__group h2 {
+    margin-bottom: 3px;
+    font-size: 0.8125rem;
+}
+
 .contacts-hero__title {
     max-width: none;
     font-size: 0.9375rem;
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
-.contacts-hero__line {
-    display: block;
-}
-
-.contacts-hero__line--no {
+.contacts-hero__no {
     color: var(--danger);
 }
 
-.contacts-hero__line--aside {
+.contacts-hero__lead {
     margin-top: 8px;
     color: var(--ink-soft);
     font-size: 0.75rem;
-    font-weight: 400;
 }
 
 .contacts-hero__caption {
-    margin: 8px 0 0;
-    padding: 8px 10px;
-    background: var(--white);
+    margin: 12px 0 0;
     color: var(--ink-soft);
     font-size: 0.75rem;
-    box-shadow: var(--bevel-sunken);
 }
 
 .not-found {
@@ -1638,8 +1783,8 @@ main {
 }
 
 .start-button__flag {
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
     background: conic-gradient(
         #ff3b30 0 25%,
         #00a300 0 50%,
@@ -1683,11 +1828,10 @@ main {
 }
 
 .taskbar__item-icon {
+    display: block;
     flex: 0 0 auto;
-    width: 12px;
-    height: 12px;
-    background: var(--navy);
-    box-shadow: inset 1px 1px var(--white), inset -1px -1px var(--ink);
+    width: 1rem;
+    height: 1rem;
 }
 
 .taskbar__item-label {
@@ -1752,6 +1896,8 @@ main {
     display: flex;
     flex-direction: column;
     min-width: 210px;
+    min-height: 0;
+    max-height: calc(100dvh - 4rem);
     padding: 2px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -1786,45 +1932,11 @@ main {
 }
 
 .start-menu__icon {
-    position: relative;
+    display: block;
     flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-    overflow: hidden;
-    background: var(--face);
-    box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--white), 0 0 0 1px var(--ink);
+    width: 1.125rem;
+    height: 1.125rem;
 }
-
-/* Мини-окно внутри иконки: тёмная полоса заголовка и белое поле. */
-.start-menu__icon::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    left: 2px;
-    height: 4px;
-    background: var(--navy);
-}
-
-.start-menu__icon::after {
-    content: '';
-    position: absolute;
-    top: 8px;
-    right: 3px;
-    bottom: 2px;
-    left: 3px;
-    background: var(--white);
-    box-shadow: inset 1px 1px var(--shadow);
-}
-
-.start-menu__item:hover .start-menu__icon {
-    box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--white), 0 0 0 1px var(--white);
-}
-
-.start-menu__item:hover .start-menu__icon::before {
-    background: var(--navy-light);
-}
-
 
 .start-menu__sep {
     height: 0;
@@ -1845,7 +1957,9 @@ main {
     display: none;
     flex-direction: column;
     gap: 16px;
-    width: 108px;
+    /* Колонка расширяется вместе с текстом, но не заезжает под окно:
+       слева от окна остаётся ровно столько места, сколько есть. */
+    width: min(6.75rem, calc((100vw - var(--max-width)) / 2 - 40px));
 }
 
 .desktop-icon {
@@ -1865,32 +1979,18 @@ main {
 }
 
 .desktop-icon__img {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    background: var(--face);
-    box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--white), 0 0 0 1px var(--ink);
+    display: block;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    overflow: visible;
+    shape-rendering: crispEdges;
 }
 
-.desktop-icon__img::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    left: 2px;
-    height: 6px;
+.desktop-icon:hover .desktop-icon__img,
+.desktop-icon:focus-visible .desktop-icon__img,
+.desktop-icon[aria-current="page"] .desktop-icon__img {
     background: var(--navy);
-}
-
-.desktop-icon__img::after {
-    content: '';
-    position: absolute;
-    top: 11px;
-    right: 4px;
-    bottom: 4px;
-    left: 4px;
-    background: var(--white);
-    box-shadow: inset 1px 1px var(--shadow);
 }
 
 .desktop-icon__label {
@@ -1900,7 +2000,8 @@ main {
 }
 
 .desktop-icon:hover .desktop-icon__label,
-.desktop-icon:focus-visible .desktop-icon__label {
+.desktop-icon:focus-visible .desktop-icon__label,
+.desktop-icon[aria-current="page"] .desktop-icon__label {
     background: var(--navy);
     text-decoration: underline;
 }
@@ -1919,7 +2020,6 @@ main {
 /* Кнопки-ссылки не должны становиться «посещёнными»: в интерфейсе
    они выглядят как элементы ОС, а не как текстовые ссылки. */
 .site-nav a:visited,
-.site-brand:visited,
 .back-link:visited,
 .progress-hint:visited,
 .guide-links a:visited,
@@ -1941,7 +2041,7 @@ main {
     }
 
     .game-grid {
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(14.375rem, 1fr));
     }
 }
 
@@ -1962,8 +2062,7 @@ main {
         gap: 1px;
     }
 
-    .site-nav a,
-    .site-brand {
+    .site-nav a {
         padding: 2px 6px;
         font-size: 0.75rem;
     }
@@ -1972,20 +2071,12 @@ main {
         grid-template-columns: 1fr;
     }
 
-    .titlebar__title {
-        font-size: 0.6875rem;
-    }
-
     .taskbar__item {
         flex: 0 1 140px;
     }
 }
 
 @media (max-width: 560px) {
-    .site-brand {
-        display: none;
-    }
-
     .game-grid {
         grid-template-columns: 1fr;
     }
@@ -2003,8 +2094,7 @@ main {
 
     .fund-stats {
         grid-template-columns: 1fr;
-        padding: 0;
-        background: var(--white);
+        padding: 4px 0 0;
     }
 
     .fund-stat {
@@ -2012,10 +2102,9 @@ main {
         align-items: baseline;
         justify-content: space-between;
         gap: 12px;
-        padding: 8px 10px;
-        border-top: 1px solid #d0d0d0;
+        padding: 7px 0;
+        border-top: 1px solid var(--shadow);
         border-left: 0;
-        box-shadow: none;
     }
 
     .fund-stat:first-child {
@@ -2034,7 +2123,12 @@ main {
         padding: 14px 12px 4px;
     }
 
-    .taskbar__windows {
+    .taskbar__item {
+        flex: 0 0 auto;
+        padding: 3px 8px;
+    }
+
+    .taskbar__item-label {
         display: none;
     }
 
@@ -2045,13 +2139,13 @@ main {
     .start-menu {
         max-width: calc(100vw - 8px);
     }
+
+    .start-menu__item {
+        white-space: normal;
+    }
 }
 
 @media (max-width: 400px) {
-    .titlebar__btn {
-        width: 13px;
-    }
-
     .month-tabs {
         gap: 2px;
     }
@@ -2081,7 +2175,6 @@ main {
 
 @media (pointer: coarse) {
     .site-nav a,
-    .site-brand,
     .back-link,
     .section-toggle,
     .month-tab,

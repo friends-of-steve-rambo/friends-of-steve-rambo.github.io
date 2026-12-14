@@ -17,17 +17,16 @@
 
 <div class="container">
     <div class="titlebar">
-        <span class="titlebar__icon" aria-hidden="true"></span>
-        <span class="titlebar__title" data-role="window-title">Игровые серверы</span>
+        <span class="titlebar__icon" data-role="window-icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Стив Рембо и его друзья</span>
         <span class="titlebar__buttons" aria-hidden="true">
-            <span class="titlebar__btn">_</span>
-            <span class="titlebar__btn">□</span>
-            <span class="titlebar__btn titlebar__btn--close">✕</span>
+            <span class="titlebar__btn titlebar__btn--min"></span>
+            <span class="titlebar__btn titlebar__btn--max"></span>
+            <span class="titlebar__btn titlebar__btn--close"></span>
         </span>
     </div>
 
     <header class="site-header">
-        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
@@ -45,16 +44,20 @@
             <header class="game-hero">
                 <div class="game-hero__title-row">
                     <h1 class="game-hero__title">
-                        <span class="game-hero__emoji" data-role="game-emoji" aria-hidden="true"></span>
+                        <span class="game-hero__icon-wrap" data-role="game-icon" aria-hidden="true"></span>
                         <span class="game-hero__name" data-role="game-card-title"></span>
                     </h1>
                     <span class="status-badge" data-role="game-status"></span>
                 </div>
 
-                <p class="game-hero__description placeholder" data-role="game-description">[Заполнить: краткое описание сервера]</p>
-
-                <!-- Ссылки на актуальные данные сервера в его репозитории -->
-                <p class="note game-sources" data-role="game-sources" hidden></p>
+                <div class="game-hero__details">
+                    <div class="game-hero__description-panel">
+                        <h2 class="game-hero__label">Описание сервера</h2>
+                        <p class="game-hero__description placeholder" data-role="game-description">[Заполнить: краткое описание сервера]</p>
+                    </div>
+                    <!-- Ссылки на актуальные данные сервера в его репозитории -->
+                    <p class="note game-sources" data-role="game-sources" hidden></p>
+                </div>
             </header>
 
             <!-- Точные даты работы сервера и обратный отсчёт -->
@@ -91,58 +94,62 @@
                             <span class="collect-state" data-role="month-state"></span>
                         </div>
 
-                        <div class="progress-row">
-                            <div class="progress-bar"
-                                 data-role="month-progress-bar"
-                                 role="progressbar"
-                                 aria-label="Сбор за выбранный период"
-                                 aria-valuemin="0"
-                                 aria-valuemax="0"
-                                 aria-valuenow="0">
-                                <div class="progress-fill" data-role="month-progress-fill"></div>
+                        <div class="collection-overview">
+                            <div class="progress-row">
+                                <div class="progress-bar"
+                                     data-role="month-progress-bar"
+                                     role="progressbar"
+                                     aria-label="Сбор за выбранный период"
+                                     aria-valuemin="0"
+                                     aria-valuemax="0"
+                                     aria-valuenow="0">
+                                    <div class="progress-fill" data-role="month-progress-fill"></div>
+                                </div>
+                                <span class="progress-percent" data-role="month-progress-percent" aria-hidden="true"></span>
                             </div>
-                            <span class="progress-percent" data-role="month-progress-percent" aria-hidden="true"></span>
-                        </div>
 
-                        <dl class="fund-stats">
-                            <div class="fund-stat">
-                                <dt>Собрано</dt>
-                                <dd><strong data-role="month-collected">0</strong> <span class="unit">₽</span></dd>
+                            <dl class="fund-stats">
+                                <div class="fund-stat">
+                                    <dt>Собрано</dt>
+                                    <dd><strong data-role="month-collected">0</strong> <span class="unit">₽</span></dd>
+                                </div>
+                                <div class="fund-stat">
+                                    <dt>Осталось собрать</dt>
+                                    <dd><strong data-role="month-remaining">0</strong> <span class="unit" data-role="month-remaining-unit">₽</span></dd>
+                                </div>
+                                <div class="fund-stat">
+                                    <dt>Цель</dt>
+                                    <dd><strong data-role="month-target">0</strong> <span class="unit" data-role="month-target-unit">₽</span></dd>
+                                </div>
+                            </dl>
+
+                            <div class="progress-hints">
+                                <a class="progress-hint progress-hint--primary" href="contacts.html"
+                                   data-role="month-donate-link">
+                                    Как донатить?
+                                </a>
+                                <a class="progress-hint" href="rules.html">
+                                    Правила сбора
+                                </a>
                             </div>
-                            <div class="fund-stat">
-                                <dt>Осталось собрать</dt>
-                                <dd><strong data-role="month-remaining">0</strong> <span class="unit" data-role="month-remaining-unit">₽</span></dd>
+
+                            <div class="month-carry-note" data-role="month-carry-note" hidden>
+                                <span class="month-carry-note__label">Из копилки</span>
+                                <ul class="transfer-list" data-role="month-carry-list"></ul>
                             </div>
-                            <div class="fund-stat">
-                                <dt>Цель</dt>
-                                <dd><strong data-role="month-target">0</strong> <span class="unit" data-role="month-target-unit">₽</span></dd>
+
+                            <div class="piggy-block" data-role="month-piggy" hidden>
+                                <h4 class="piggy-block__title">🐷 Копилка</h4>
+                                <p class="note" data-role="month-piggy-note"></p>
                             </div>
-                        </dl>
-
-                        <div class="progress-hints">
-                            <a class="progress-hint progress-hint--primary" href="contacts.html"
-                               data-role="month-donate-link">
-                                Как донатить?
-                            </a>
-                            <a class="progress-hint" href="rules.html">
-                                Правила сбора
-                            </a>
                         </div>
 
-                        <div class="month-carry-note" data-role="month-carry-note" hidden>
-                            <span class="month-carry-note__label">Из копилки</span>
-                            <ul class="transfer-list" data-role="month-carry-list"></ul>
-                        </div>
-
-                        <div class="piggy-block" data-role="month-piggy" hidden>
-                            <h4 class="piggy-block__title">🐷 Копилка</h4>
-                            <p class="note" data-role="month-piggy-note"></p>
-                        </div>
-
-                        <h4 class="month-panel__subtitle">Кто поддержал</h4>
-                        <div class="donators-list" data-role="month-donators">
-                            <p class="empty-state">Загрузка...</p>
-                        </div>
+                        <section class="month-donators-panel" aria-labelledby="month-donators-title">
+                            <h4 class="month-panel__subtitle" id="month-donators-title">Кто поддержал</h4>
+                            <div class="donators-list" data-role="month-donators">
+                                <p class="empty-state">Загрузка...</p>
+                            </div>
+                        </section>
                     </div>
                 </div>
             </section>
@@ -180,6 +187,7 @@
 <script src="data/games.js" defer></script>
 <script src="data/donations.js" defer></script>
 <script src="js/footer.js" defer></script>
+<script src="js/icons.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/desktop.js" defer></script>
 </body>

@@ -50,7 +50,7 @@
     // --------------------------------------------------------
 
     // Пункт меню со ссылкой и квадратной иконкой.
-    function createMenuItem(label, href, className, iconClass, isCurrent) {
+    function createMenuItem(label, href, className, iconKind, isCurrent) {
         var item = document.createElement('a');
 
         item.className = className;
@@ -60,19 +60,10 @@
             item.setAttribute('aria-current', 'page');
         }
 
-        item.appendChild(createIcon(iconClass));
+        item.appendChild(window.createWin95Icon(iconKind, 'start-menu__icon app-icon'));
         item.appendChild(document.createTextNode(label));
 
         return item;
-    }
-
-    function createIcon(className) {
-        var icon = document.createElement('span');
-
-        icon.className = className;
-        icon.setAttribute('aria-hidden', 'true');
-
-        return icon;
     }
 
     // Дополнительные страницы, которых нет в основной навигации.
@@ -82,6 +73,54 @@
             { label: 'Правила сбора', url: new URL('rules.html', document.baseURI).href },
             { label: 'Куда донатить', url: new URL('contacts.html', document.baseURI).href }
         ];
+    }
+
+    // Служебные страницы не входят в основную навигацию, поэтому
+    // текущий пункт меню «Пуск» определяем по адресу страницы.
+    function isCurrentHref(href) {
+        return new URL(href, document.baseURI).pathname === window.location.pathname;
+    }
+
+    // Иконка приложения по ссылке: главная — компьютер, игра — её эмодзи,
+    // служебные страницы — свои значки. Так окно, ярлык и меню «Пуск»
+    // выглядят как разные приложения одной системы.
+    function getIconForLink(link) {
+        return getIconKindForUrl(link.href || link.url);
+    }
+
+    function getIconKindForUrl(href) {
+        var url = new URL(href, document.baseURI);
+        var file = url.pathname.split('/').pop() || 'index.html';
+
+        if (file === 'index.html') return 'home';
+        if (file === 'game.html') {
+            var hash = url.hash.replace(/^#\/?/, '');
+            return hash.indexOf('game=') === 0 ? decodeURIComponent(hash.slice(5)) : 'game';
+        }
+        if (file === 'guide.html') return 'guide';
+        if (file === 'rules.html') return 'rules';
+        if (file === 'contacts.html') return 'contacts';
+        return 'error';
+    }
+
+    function syncWindowIcons() {
+        var pageIcon = getIconKindForUrl(window.location.href);
+
+        Array.prototype.forEach.call(document.querySelectorAll('[data-role="window-icon"], [data-role="dialog-icon"]'), function (icon) {
+            icon.textContent = '';
+            icon.appendChild(window.createWin95Icon(pageIcon, 'app-icon'));
+        });
+
+        var taskbarIcon = document.querySelector('.taskbar__item-icon');
+
+        if (taskbarIcon) {
+            taskbarIcon.textContent = '';
+            taskbarIcon.appendChild(window.createWin95Icon(pageIcon, 'app-icon'));
+        }
+    }
+
+    function createDesktopIcon(link) {
+        return window.createWin95Icon(getIconForLink(link), 'desktop-icon__img', true);
     }
 
     // --------------------------------------------------------
@@ -95,16 +134,25 @@
 
         iconArea.textContent = '';
 
+        // На рабочем столе — только главная и игры из основной
+        // навигации. Служебные страницы остаются в меню «Пуск».
         Array.prototype.forEach.call(navLinks, function (link) {
             var item = document.createElement('a');
             var label = document.createElement('span');
+            var text = link.textContent.trim();
 
             item.className = 'desktop-icon';
             item.href = link.href;
-            item.appendChild(createIcon('desktop-icon__img'));
+            item.title = text;
+
+            if (link.getAttribute('aria-current') === 'page') {
+                item.setAttribute('aria-current', 'page');
+            }
+
+            item.appendChild(createDesktopIcon(link));
 
             label.className = 'desktop-icon__label';
-            label.textContent = link.textContent.trim();
+            label.textContent = text;
             item.appendChild(label);
 
             iconArea.appendChild(item);
@@ -122,6 +170,12 @@
             return;
         }
 
+        // Навигация пересоздаётся при переключении сборника через hash.
+        // Заменяем содержимое меню целиком, чтобы активный пункт и ярлыки
+        // соответствовали текущей игре и не накапливали дубликаты.
+        startMenu.textContent = '';
+        menuItems = [];
+
         var brand = document.createElement('div');
         var brandText = document.createElement('span');
         var items = document.createElement('div');
@@ -137,7 +191,7 @@
                 link.textContent.trim(),
                 link.href,
                 'start-menu__item',
-                'start-menu__icon',
+                getIconForLink(link),
                 link.getAttribute('aria-current') === 'page'
             );
 
@@ -156,7 +210,8 @@
                 link.label,
                 link.url,
                 'start-menu__item',
-                'start-menu__icon'
+                getIconForLink(link),
+                isCurrentHref(link.url)
             ));
         });
 
@@ -240,12 +295,16 @@
         // Подпись кнопки совпадает с заголовком окна, как в настоящей ОС,
         // а не с пунктом меню, который может называться иначе.
         var label = getWindowLabel();
+        var iconKind = getIconKindForUrl(window.location.href);
+        var icon = document.createElement('span');
 
         button.type = 'button';
         button.className = 'taskbar__item';
         button.title = label + ' — в начало страницы';
         button.setAttribute('aria-label', button.title);
-        button.appendChild(createIcon('taskbar__item-icon'));
+        icon.className = 'taskbar__item-icon';
+        icon.appendChild(window.createWin95Icon(iconKind, 'app-icon'));
+        button.appendChild(icon);
 
         var text = document.createElement('span');
 
@@ -271,4 +330,12 @@
     buildStartMenu();
     setupStartMenu();
     renderTaskbarWindow();
+    syncWindowIcons();
+
+    window.addEventListener('hashchange', function () {
+        navLinks = document.querySelectorAll('[data-role="site-nav"] a');
+        renderDesktopIcons();
+        buildStartMenu();
+        syncWindowIcons();
+    });
 })();

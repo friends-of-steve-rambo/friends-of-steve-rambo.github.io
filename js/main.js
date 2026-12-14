@@ -91,6 +91,23 @@
         return 'guide.html#guide=' + encodeURIComponent(guideId);
     }
 
+    // Иконка окна и кнопки в панели задач. Заголовок окна — всегда
+    // название сайта, а иконка показывает, какое приложение открыто.
+    function setWindowIcon(iconKind) {
+        var icon = document.querySelector('[data-role="window-icon"]');
+        var taskbarIcon = document.querySelector('.taskbar__item-icon');
+
+        if (icon && iconKind) {
+            icon.textContent = '';
+            icon.appendChild(window.createWin95Icon(iconKind, 'app-icon'));
+        }
+
+        if (taskbarIcon && iconKind) {
+            taskbarIcon.textContent = '';
+            taskbarIcon.appendChild(window.createWin95Icon(iconKind, 'app-icon'));
+        }
+    }
+
     // --------------------------------------------------------
     // Навигация
     // --------------------------------------------------------
@@ -153,6 +170,7 @@
             var card = cardTemplate.cloneNode(true);
             var status = card.querySelector('[data-role="card-status"]');
             var link = card.querySelector('[data-role="card-link"]');
+            var icon = card.querySelector('[data-role="card-icon"]');
             var description = card.querySelector('[data-role="card-description"]');
             var term = card.querySelector('[data-role="card-term"]');
             var serverInfo = getServerInfo(game, getActiveCollection(game));
@@ -178,8 +196,13 @@
             }
 
             if (link) {
-                link.textContent = game.emoji + ' ' + game.name;
+                link.textContent = game.name;
                 link.href = getGameUrl(game);
+            }
+
+            if (icon) {
+                icon.textContent = '';
+                icon.appendChild(window.createWin95Icon(game.id, 'game-card__glyph'));
             }
 
             if (description) {
@@ -623,12 +646,6 @@
         var descriptionEl = document.querySelector('[data-role="game-description"]');
         var statusEl = document.querySelector('[data-role="game-status"]');
         var titleEl = document.querySelector('[data-role="game-card-title"]');
-        var windowTitleEl = document.querySelector('[data-role="window-title"]');
-
-        // Заголовок окна, как в настоящей ОС: имя текущего сервера.
-        if (windowTitleEl) {
-            windowTitleEl.textContent = serverInfo.serverTitle;
-        }
 
         if (descriptionEl) {
             renderDescription(descriptionEl, serverInfo);
@@ -657,12 +674,7 @@
 
         if (!game) {
             document.title = 'Игра не найдена — Стив Рембо и его друзья';
-
-            var windowTitle = document.querySelector('[data-role="window-title"]');
-
-            if (windowTitle) {
-                windowTitle.textContent = 'Игра не найдена';
-            }
+            setWindowIcon('error');
 
             if (descriptionEl) {
                 descriptionEl.hidden = true;
@@ -676,13 +688,14 @@
         }
 
         document.title = game.name + ' — Стив Рембо и его друзья';
+        setWindowIcon(game.id);
 
         var collections = getCollections(game);
-        var emojiEl = page.querySelector('[data-role="game-emoji"]');
+        var iconEl = page.querySelector('[data-role="game-icon"]');
 
-        if (emojiEl) {
-            emojiEl.textContent = game.emoji || '';
-            emojiEl.hidden = !game.emoji;
+        if (iconEl) {
+            iconEl.textContent = '';
+            iconEl.appendChild(window.createWin95Icon(game.id, 'game-hero__glyph'));
         }
 
         // Если сборов нет, шапка заполняется запасными данными игры.

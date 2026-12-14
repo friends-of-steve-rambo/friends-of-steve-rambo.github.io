@@ -17,37 +17,52 @@
 
 <div class="container">
     <div class="titlebar">
-        <span class="titlebar__icon" aria-hidden="true"></span>
-        <span class="titlebar__title" data-role="window-title">Правила сбора</span>
+        <span class="titlebar__icon" data-role="window-icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Стив Рембо и его друзья</span>
         <span class="titlebar__buttons" aria-hidden="true">
-            <span class="titlebar__btn">_</span>
-            <span class="titlebar__btn">□</span>
-            <span class="titlebar__btn titlebar__btn--close">✕</span>
+            <span class="titlebar__btn titlebar__btn--min"></span>
+            <span class="titlebar__btn titlebar__btn--max"></span>
+            <span class="titlebar__btn titlebar__btn--close"></span>
         </span>
     </div>
 
     <header class="site-header">
-        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
     <main id="main-content" tabindex="-1">
         <a class="back-link" href="index.html">← Все серверы</a>
 
-        <article class="prose">
-            <div class="page-intro">
-                <h1>Правила сбора</h1>
+        <article class="dialog rules-window">
+            <div class="titlebar" aria-hidden="true">
+                <span class="titlebar__icon" data-role="dialog-icon"></span>
+                <span class="titlebar__title">Правила сбора</span>
+                <span class="titlebar__buttons">
+                    <span class="titlebar__btn titlebar__btn--close"></span>
+                </span>
             </div>
 
-            <p>Донаты идут на продление сервера. Если сбор покрывает несколько месяцев, цель указывается сразу на весь период.</p>
+            <div class="dialog__body">
+                <span class="dialog__icon dialog__icon--info" aria-hidden="true">i</span>
+                <div class="dialog__content rules-window__content">
+                    <h1>Правила сбора</h1>
+                    <p>Все пожертвования идут на продление игровых серверов.</p>
 
-            <p>Если собрано больше цели, излишек попадает в копилку. Его можно:</p>
+                    <section class="rules-window__group">
+                        <h2>Цель сбора</h2>
+                        <p>Если сбор покрывает несколько месяцев, цель указывается сразу на весь период.</p>
+                    </section>
 
-            <ul>
-                <li>перенести на следующий сбор;</li>
-                <li>отдать другому серверу;</li>
-                <li>потратить на хостинг получше.</li>
-            </ul>
+                    <section class="rules-window__group">
+                        <h2>Если собрали больше цели</h2>
+                        <p>Излишек попадает в копилку. Его можно перенести на следующий сбор, передать другому серверу или потратить на более подходящий хостинг.</p>
+                    </section>
+                </div>
+            </div>
+
+            <div class="dialog__actions">
+                <a class="button" href="contacts.html">Как донатить</a>
+            </div>
         </article>
     </main>
 
@@ -73,6 +88,7 @@
 
 <script src="data/games.js" defer></script>
 <script src="js/footer.js" defer></script>
+<script src="js/icons.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/desktop.js" defer></script>
 </body>

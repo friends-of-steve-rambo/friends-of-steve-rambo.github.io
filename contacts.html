@@ -17,17 +17,16 @@
 
 <div class="container">
     <div class="titlebar">
-        <span class="titlebar__icon" aria-hidden="true"></span>
-        <span class="titlebar__title" data-role="window-title">Куда донатить</span>
+        <span class="titlebar__icon" data-role="window-icon" aria-hidden="true"></span>
+        <span class="titlebar__title" data-role="window-title">Стив Рембо и его друзья</span>
         <span class="titlebar__buttons" aria-hidden="true">
-            <span class="titlebar__btn">_</span>
-            <span class="titlebar__btn">□</span>
-            <span class="titlebar__btn titlebar__btn--close">✕</span>
+            <span class="titlebar__btn titlebar__btn--min"></span>
+            <span class="titlebar__btn titlebar__btn--max"></span>
+            <span class="titlebar__btn titlebar__btn--close"></span>
         </span>
     </div>
 
     <header class="site-header">
-        <a class="site-brand" href="index.html">Стив Рембо и его друзья</a>
         <nav class="site-nav" data-role="site-nav" aria-label="Основная навигация"></nav>
     </header>
 
@@ -36,21 +35,20 @@
 
         <article class="dialog contacts-hero">
             <div class="titlebar" aria-hidden="true">
-                <span class="titlebar__icon"></span>
+                <span class="titlebar__icon" data-role="dialog-icon"></span>
                 <span class="titlebar__title">Куда донатить</span>
                 <span class="titlebar__buttons">
-                    <span class="titlebar__btn titlebar__btn--close">✕</span>
+                    <span class="titlebar__btn titlebar__btn--close"></span>
                 </span>
             </div>
 
             <div class="dialog__body">
-                <span class="dialog__icon" aria-hidden="true">✕</span>
+                <span class="dialog__icon dialog__icon--info" aria-hidden="true">i</span>
                 <div class="dialog__content">
                     <h1 class="contacts-hero__title">
-                        <span class="contacts-hero__line">Платёжной системы</span>
-                        <span class="contacts-hero__line contacts-hero__line--no">здесь нет.</span>
-                        <span class="contacts-hero__line contacts-hero__line--aside">Донаты собираем вручную.</span>
+                        Платёжной системы <span class="contacts-hero__no">здесь нет.</span>
                     </h1>
+                    <p class="contacts-hero__lead">Донаты собираем вручную.</p>
                     <p class="contacts-hero__caption">
                         Напишите в Discord — обсудим сумму и детали.
                     </p>
@@ -85,6 +83,7 @@
 
 <script src="data/games.js" defer></script>
 <script src="js/footer.js" defer></script>
+<script src="js/icons.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/desktop.js" defer></script>
 </body>

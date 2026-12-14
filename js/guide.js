@@ -26,6 +26,23 @@
         }
     }
 
+    // Заголовок окна остаётся названием сайта, а иконка показывает,
+    // что открыто: гайд или сообщение об ошибке.
+    function setWindowIcon(iconKind) {
+        var icon = document.querySelector('[data-role="window-icon"]');
+        var taskbarIcon = document.querySelector('.taskbar__item-icon');
+
+        if (icon && iconKind) {
+            icon.textContent = '';
+            icon.appendChild(window.createWin95Icon(iconKind, 'app-icon'));
+        }
+
+        if (taskbarIcon && iconKind) {
+            taskbarIcon.textContent = '';
+            taskbarIcon.appendChild(window.createWin95Icon(iconKind, 'app-icon'));
+        }
+    }
+
     function renderList(el, items) {
         if (!el) {
             return;
@@ -83,12 +100,7 @@
             }
 
             document.title = 'Гайд не найден — Стив Рембо и его друзья';
-
-            var notFoundTitle = document.querySelector('[data-role="window-title"]');
-
-            if (notFoundTitle) {
-                notFoundTitle.textContent = 'Гайд не найден';
-            }
+            setWindowIcon('error');
 
             return;
         }
@@ -98,12 +110,7 @@
         }
 
         document.title = guide.name + ' — гайд — Стив Рембо и его друзья';
-
-        var windowTitleEl = document.querySelector('[data-role="window-title"]');
-
-        if (windowTitleEl) {
-            windowTitleEl.textContent = guide.name;
-        }
+        setWindowIcon('guide');
 
         var titleEl = page.querySelector('[data-role="guide-title"]');
         var descriptionEl = page.querySelector('[data-role="guide-description"]');
